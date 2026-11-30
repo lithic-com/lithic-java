@@ -2,7 +2,6 @@
 
 package com.lithic.api.models
 
-import com.lithic.api.core.http.Headers
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -11,7 +10,6 @@ internal class FinancialAccountCreateParamsTest {
     @Test
     fun create() {
         FinancialAccountCreateParams.builder()
-            .idempotencyKey("65a9dad4-1b60-4686-83fd-65b25078a4b4")
             .nickname("nickname")
             .type(FinancialAccountCreateParams.Type.OPERATING)
             .accountToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -20,44 +18,9 @@ internal class FinancialAccountCreateParamsTest {
     }
 
     @Test
-    fun headers() {
-        val params =
-            FinancialAccountCreateParams.builder()
-                .idempotencyKey("65a9dad4-1b60-4686-83fd-65b25078a4b4")
-                .nickname("nickname")
-                .type(FinancialAccountCreateParams.Type.OPERATING)
-                .accountToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
-                .isForBenefitOf(true)
-                .build()
-
-        val headers = params._headers()
-
-        assertThat(headers)
-            .isEqualTo(
-                Headers.builder()
-                    .put("Idempotency-Key", "65a9dad4-1b60-4686-83fd-65b25078a4b4")
-                    .build()
-            )
-    }
-
-    @Test
-    fun headersWithoutOptionalFields() {
-        val params =
-            FinancialAccountCreateParams.builder()
-                .nickname("nickname")
-                .type(FinancialAccountCreateParams.Type.OPERATING)
-                .build()
-
-        val headers = params._headers()
-
-        assertThat(headers).isEqualTo(Headers.builder().build())
-    }
-
-    @Test
     fun body() {
         val params =
             FinancialAccountCreateParams.builder()
-                .idempotencyKey("65a9dad4-1b60-4686-83fd-65b25078a4b4")
                 .nickname("nickname")
                 .type(FinancialAccountCreateParams.Type.OPERATING)
                 .accountToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")

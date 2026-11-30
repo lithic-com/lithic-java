@@ -24,13 +24,10 @@ import kotlin.jvm.optionals.getOrNull
 /** Create a new financial account */
 class FinancialAccountCreateParams
 private constructor(
-    private val idempotencyKey: String?,
     private val body: CreateFinancialAccountRequest,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
-
-    fun idempotencyKey(): Optional<String> = Optional.ofNullable(idempotencyKey)
 
     /**
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
@@ -111,7 +108,6 @@ private constructor(
     /** A builder for [FinancialAccountCreateParams]. */
     class Builder internal constructor() {
 
-        private var idempotencyKey: String? = null
         private var body: CreateFinancialAccountRequest.Builder =
             CreateFinancialAccountRequest.builder()
         private var additionalHeaders: Headers.Builder = Headers.builder()
@@ -119,17 +115,10 @@ private constructor(
 
         @JvmSynthetic
         internal fun from(financialAccountCreateParams: FinancialAccountCreateParams) = apply {
-            idempotencyKey = financialAccountCreateParams.idempotencyKey
             body = financialAccountCreateParams.body.toBuilder()
             additionalHeaders = financialAccountCreateParams.additionalHeaders.toBuilder()
             additionalQueryParams = financialAccountCreateParams.additionalQueryParams.toBuilder()
         }
-
-        fun idempotencyKey(idempotencyKey: String?) = apply { this.idempotencyKey = idempotencyKey }
-
-        /** Alias for calling [Builder.idempotencyKey] with `idempotencyKey.orElse(null)`. */
-        fun idempotencyKey(idempotencyKey: Optional<String>) =
-            idempotencyKey(idempotencyKey.getOrNull())
 
         /**
          * Sets the entire request body.
@@ -321,7 +310,6 @@ private constructor(
          */
         fun build(): FinancialAccountCreateParams =
             FinancialAccountCreateParams(
-                idempotencyKey,
                 body.build(),
                 additionalHeaders.build(),
                 additionalQueryParams.build(),
@@ -330,13 +318,7 @@ private constructor(
 
     fun _body(): CreateFinancialAccountRequest = body
 
-    override fun _headers(): Headers =
-        Headers.builder()
-            .apply {
-                idempotencyKey?.let { put("Idempotency-Key", it) }
-                putAll(additionalHeaders)
-            }
-            .build()
+    override fun _headers(): Headers = additionalHeaders
 
     override fun _queryParams(): QueryParams = additionalQueryParams
 
@@ -761,15 +743,13 @@ private constructor(
         }
 
         return other is FinancialAccountCreateParams &&
-            idempotencyKey == other.idempotencyKey &&
             body == other.body &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
     }
 
-    override fun hashCode(): Int =
-        Objects.hash(idempotencyKey, body, additionalHeaders, additionalQueryParams)
+    override fun hashCode(): Int = Objects.hash(body, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "FinancialAccountCreateParams{idempotencyKey=$idempotencyKey, body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "FinancialAccountCreateParams{body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }
