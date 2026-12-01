@@ -4709,6 +4709,8 @@ private constructor(
 
             @JvmField val MASTERCARD = of("MASTERCARD")
 
+            @JvmField val AMEX = of("AMEX")
+
             @JvmStatic fun of(value: String) = Network(JsonField.of(value))
         }
 
@@ -4716,6 +4718,7 @@ private constructor(
         enum class Known {
             VISA,
             MASTERCARD,
+            AMEX,
         }
 
         /**
@@ -4730,6 +4733,7 @@ private constructor(
         enum class Value {
             VISA,
             MASTERCARD,
+            AMEX,
             /** An enum member indicating that [Network] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -4745,6 +4749,7 @@ private constructor(
             when (this) {
                 VISA -> Value.VISA
                 MASTERCARD -> Value.MASTERCARD
+                AMEX -> Value.AMEX
                 else -> Value._UNKNOWN
             }
 
@@ -4761,6 +4766,7 @@ private constructor(
             when (this) {
                 VISA -> Known.VISA
                 MASTERCARD -> Known.MASTERCARD
+                AMEX -> Known.AMEX
                 else -> throw LithicInvalidDataException("Unknown Network: $value")
             }
 
