@@ -265,9 +265,9 @@ private constructor(
     /**
      * Globally unique identifier denoting the associated transaction. For settlement records with
      * type `CLEARING`, `FINANCIAL`, or `NON_FINANCIAL`, this references a card transaction token.
-     * For settlement records with type `CHARGEBACK`, `REPRESENTMENT`, `PREARBITRATION`,
-     * `ARBITRATION`, or `COLLABORATION`, this references the dispute transaction token. May be null
-     * for certain settlement types.
+     * For settlement records with type `CHARGEBACK`, `REPRESENTMENT`, `FINAL_CHARGEBACK`,
+     * `PREARBITRATION`, `ARBITRATION`, or `COLLABORATION`, this references the dispute transaction
+     * token. May be null for certain settlement types.
      *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -285,7 +285,8 @@ private constructor(
         transactionsGrossAmount.getRequired("transactions_gross_amount")
 
     /**
-     * The type of settlement record.
+     * The type of settlement record. `FINAL_CHARGEBACK` applies to American Express only, where the
+     * issuer disputes the second presentment and liability moves back to the acquirer.
      *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -839,9 +840,9 @@ private constructor(
         /**
          * Globally unique identifier denoting the associated transaction. For settlement records
          * with type `CLEARING`, `FINANCIAL`, or `NON_FINANCIAL`, this references a card transaction
-         * token. For settlement records with type `CHARGEBACK`, `REPRESENTMENT`, `PREARBITRATION`,
-         * `ARBITRATION`, or `COLLABORATION`, this references the dispute transaction token. May be
-         * null for certain settlement types.
+         * token. For settlement records with type `CHARGEBACK`, `REPRESENTMENT`,
+         * `FINAL_CHARGEBACK`, `PREARBITRATION`, `ARBITRATION`, or `COLLABORATION`, this references
+         * the dispute transaction token. May be null for certain settlement types.
          */
         fun transactionToken(transactionToken: String?) =
             transactionToken(JsonField.ofNullable(transactionToken))
@@ -879,7 +880,10 @@ private constructor(
             this.transactionsGrossAmount = transactionsGrossAmount
         }
 
-        /** The type of settlement record. */
+        /**
+         * The type of settlement record. `FINAL_CHARGEBACK` applies to American Express only, where
+         * the issuer disputes the second presentment and liability moves back to the acquirer.
+         */
         fun type(type: Type) = type(JsonField.of(type))
 
         /**
@@ -1383,7 +1387,10 @@ private constructor(
             "OtherFeesDetails{isa=$isa, additionalProperties=$additionalProperties}"
     }
 
-    /** The type of settlement record. */
+    /**
+     * The type of settlement record. `FINAL_CHARGEBACK` applies to American Express only, where the
+     * issuer disputes the second presentment and liability moves back to the acquirer.
+     */
     class Type @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
         /**
@@ -1410,6 +1417,8 @@ private constructor(
 
             @JvmField val FEE = of("FEE")
 
+            @JvmField val FINAL_CHARGEBACK = of("FINAL_CHARGEBACK")
+
             @JvmField val FINANCIAL = of("FINANCIAL")
 
             @JvmField val NON_FINANCIAL = of("NON_FINANCIAL")
@@ -1429,6 +1438,7 @@ private constructor(
             CLEARING,
             COLLABORATION,
             FEE,
+            FINAL_CHARGEBACK,
             FINANCIAL,
             NON_FINANCIAL,
             PREARBITRATION,
@@ -1451,6 +1461,7 @@ private constructor(
             CLEARING,
             COLLABORATION,
             FEE,
+            FINAL_CHARGEBACK,
             FINANCIAL,
             NON_FINANCIAL,
             PREARBITRATION,
@@ -1474,6 +1485,7 @@ private constructor(
                 CLEARING -> Value.CLEARING
                 COLLABORATION -> Value.COLLABORATION
                 FEE -> Value.FEE
+                FINAL_CHARGEBACK -> Value.FINAL_CHARGEBACK
                 FINANCIAL -> Value.FINANCIAL
                 NON_FINANCIAL -> Value.NON_FINANCIAL
                 PREARBITRATION -> Value.PREARBITRATION
@@ -1498,6 +1510,7 @@ private constructor(
                 CLEARING -> Known.CLEARING
                 COLLABORATION -> Known.COLLABORATION
                 FEE -> Known.FEE
+                FINAL_CHARGEBACK -> Known.FINAL_CHARGEBACK
                 FINANCIAL -> Known.FINANCIAL
                 NON_FINANCIAL -> Known.NON_FINANCIAL
                 PREARBITRATION -> Known.PREARBITRATION
