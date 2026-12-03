@@ -168,6 +168,7 @@ internal class TransactionTest {
                                 .build()
                         )
                         .created(OffsetDateTime.parse("2023-08-03T18:42:30Z"))
+                        .decisionMadeBy(null)
                         .addDetailedResult(Transaction.TransactionEvent.DetailedResult.APPROVED)
                         .effectivePolarity(Transaction.TransactionEvent.EffectivePolarity.DEBIT)
                         .networkInfo(
@@ -207,7 +208,8 @@ internal class TransactionTest {
                                 .explanation("explanation")
                                 .name("name")
                                 .result(
-                                    Transaction.TransactionEvent.RuleResult.DetailedResult.APPROVED
+                                    Transaction.TransactionEvent.RuleResult.Result
+                                        .ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
                                 )
                                 .build()
                         )
@@ -403,6 +405,7 @@ internal class TransactionTest {
                             .build()
                     )
                     .created(OffsetDateTime.parse("2023-08-03T18:42:30Z"))
+                    .decisionMadeBy(null)
                     .addDetailedResult(Transaction.TransactionEvent.DetailedResult.APPROVED)
                     .effectivePolarity(Transaction.TransactionEvent.EffectivePolarity.DEBIT)
                     .networkInfo(
@@ -441,7 +444,10 @@ internal class TransactionTest {
                             .authRuleToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .explanation("explanation")
                             .name("name")
-                            .result(Transaction.TransactionEvent.RuleResult.DetailedResult.APPROVED)
+                            .result(
+                                Transaction.TransactionEvent.RuleResult.Result
+                                    .ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
+                            )
                             .build()
                     )
                     .type(Transaction.TransactionEvent.Type.AUTHORIZATION)
@@ -636,6 +642,7 @@ internal class TransactionTest {
                                 .build()
                         )
                         .created(OffsetDateTime.parse("2023-08-03T18:42:30Z"))
+                        .decisionMadeBy(null)
                         .addDetailedResult(Transaction.TransactionEvent.DetailedResult.APPROVED)
                         .effectivePolarity(Transaction.TransactionEvent.EffectivePolarity.DEBIT)
                         .networkInfo(
@@ -675,7 +682,8 @@ internal class TransactionTest {
                                 .explanation("explanation")
                                 .name("name")
                                 .result(
-                                    Transaction.TransactionEvent.RuleResult.DetailedResult.APPROVED
+                                    Transaction.TransactionEvent.RuleResult.Result
+                                        .ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
                                 )
                                 .build()
                         )

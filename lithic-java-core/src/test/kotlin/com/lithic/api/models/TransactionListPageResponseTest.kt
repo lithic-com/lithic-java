@@ -181,6 +181,7 @@ internal class TransactionListPageResponseTest {
                                         .build()
                                 )
                                 .created(OffsetDateTime.parse("2023-08-03T18:42:30Z"))
+                                .decisionMadeBy(null)
                                 .addDetailedResult(
                                     Transaction.TransactionEvent.DetailedResult.APPROVED
                                 )
@@ -226,8 +227,8 @@ internal class TransactionListPageResponseTest {
                                         .explanation("explanation")
                                         .name("name")
                                         .result(
-                                            Transaction.TransactionEvent.RuleResult.DetailedResult
-                                                .APPROVED
+                                            Transaction.TransactionEvent.RuleResult.Result
+                                                .ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
                                         )
                                         .build()
                                 )
@@ -433,6 +434,7 @@ internal class TransactionListPageResponseTest {
                                     .build()
                             )
                             .created(OffsetDateTime.parse("2023-08-03T18:42:30Z"))
+                            .decisionMadeBy(null)
                             .addDetailedResult(Transaction.TransactionEvent.DetailedResult.APPROVED)
                             .effectivePolarity(Transaction.TransactionEvent.EffectivePolarity.DEBIT)
                             .networkInfo(
@@ -473,8 +475,8 @@ internal class TransactionListPageResponseTest {
                                     .explanation("explanation")
                                     .name("name")
                                     .result(
-                                        Transaction.TransactionEvent.RuleResult.DetailedResult
-                                            .APPROVED
+                                        Transaction.TransactionEvent.RuleResult.Result
+                                            .ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
                                     )
                                     .build()
                             )
@@ -686,6 +688,7 @@ internal class TransactionListPageResponseTest {
                                         .build()
                                 )
                                 .created(OffsetDateTime.parse("2023-08-03T18:42:30Z"))
+                                .decisionMadeBy(null)
                                 .addDetailedResult(
                                     Transaction.TransactionEvent.DetailedResult.APPROVED
                                 )
@@ -731,8 +734,8 @@ internal class TransactionListPageResponseTest {
                                         .explanation("explanation")
                                         .name("name")
                                         .result(
-                                            Transaction.TransactionEvent.RuleResult.DetailedResult
-                                                .APPROVED
+                                            Transaction.TransactionEvent.RuleResult.Result
+                                                .ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
                                         )
                                         .build()
                                 )

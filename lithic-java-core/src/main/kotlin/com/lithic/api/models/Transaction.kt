@@ -6750,6 +6750,7 @@ private constructor(
         private val amount: JsonField<Long>,
         private val amounts: JsonField<TransactionEventAmounts>,
         private val created: JsonField<OffsetDateTime>,
+        private val decisionMadeBy: JsonField<DecisionMadeBy>,
         private val detailedResults: JsonField<List<DetailedResult>>,
         private val effectivePolarity: JsonField<EffectivePolarity>,
         private val networkInfo: JsonField<NetworkInfo>,
@@ -6771,6 +6772,9 @@ private constructor(
             @JsonProperty("created")
             @ExcludeMissing
             created: JsonField<OffsetDateTime> = JsonMissing.of(),
+            @JsonProperty("decision_made_by")
+            @ExcludeMissing
+            decisionMadeBy: JsonField<DecisionMadeBy> = JsonMissing.of(),
             @JsonProperty("detailed_results")
             @ExcludeMissing
             detailedResults: JsonField<List<DetailedResult>> = JsonMissing.of(),
@@ -6798,6 +6802,7 @@ private constructor(
             amount,
             amounts,
             created,
+            decisionMadeBy,
             detailedResults,
             effectivePolarity,
             networkInfo,
@@ -6838,6 +6843,23 @@ private constructor(
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
         fun created(): OffsetDateTime = created.getRequired("created")
+
+        /**
+         * Who decided this authorization. Null when the event carries no authorization decision.
+         * * `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your endpoint
+         *   did not return a decision and ASA fallback rules did not decide.
+         * * `CUSTOMER_RULES`: one of your Auth Rules.
+         * * `LITHIC_RULES`: Lithic, for example an account or card state check, a Lithic-managed
+         *   rule, or an approval with no ASA endpoint and no rule that declined or challenged.
+         * * `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be obtained from
+         *   your ASA endpoint. On approved events, `detailed_results` also includes the ASA failure
+         *   that triggered fallback, for example `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+         *
+         * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun decisionMadeBy(): Optional<DecisionMadeBy> =
+            decisionMadeBy.getOptional("decision_made_by")
 
         /**
          * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
@@ -6937,6 +6959,16 @@ private constructor(
         @JsonProperty("created") @ExcludeMissing fun _created(): JsonField<OffsetDateTime> = created
 
         /**
+         * Returns the raw JSON value of [decisionMadeBy].
+         *
+         * Unlike [decisionMadeBy], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("decision_made_by")
+        @ExcludeMissing
+        fun _decisionMadeBy(): JsonField<DecisionMadeBy> = decisionMadeBy
+
+        /**
          * Returns the raw JSON value of [detailedResults].
          *
          * Unlike [detailedResults], this method doesn't throw if the JSON field has an unexpected
@@ -7030,6 +7062,7 @@ private constructor(
              * .amount()
              * .amounts()
              * .created()
+             * .decisionMadeBy()
              * .detailedResults()
              * .effectivePolarity()
              * .networkInfo()
@@ -7048,6 +7081,7 @@ private constructor(
             private var amount: JsonField<Long>? = null
             private var amounts: JsonField<TransactionEventAmounts>? = null
             private var created: JsonField<OffsetDateTime>? = null
+            private var decisionMadeBy: JsonField<DecisionMadeBy>? = null
             private var detailedResults: JsonField<MutableList<DetailedResult>>? = null
             private var effectivePolarity: JsonField<EffectivePolarity>? = null
             private var networkInfo: JsonField<NetworkInfo>? = null
@@ -7064,6 +7098,7 @@ private constructor(
                 amount = transactionEvent.amount
                 amounts = transactionEvent.amounts
                 created = transactionEvent.created
+                decisionMadeBy = transactionEvent.decisionMadeBy
                 detailedResults = transactionEvent.detailedResults.map { it.toMutableList() }
                 effectivePolarity = transactionEvent.effectivePolarity
                 networkInfo = transactionEvent.networkInfo
@@ -7124,6 +7159,38 @@ private constructor(
              * supported value.
              */
             fun created(created: JsonField<OffsetDateTime>) = apply { this.created = created }
+
+            /**
+             * Who decided this authorization. Null when the event carries no authorization
+             * decision.
+             * * `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+             *   endpoint did not return a decision and ASA fallback rules did not decide.
+             * * `CUSTOMER_RULES`: one of your Auth Rules.
+             * * `LITHIC_RULES`: Lithic, for example an account or card state check, a
+             *   Lithic-managed rule, or an approval with no ASA endpoint and no rule that declined
+             *   or challenged.
+             * * `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be obtained
+             *   from your ASA endpoint. On approved events, `detailed_results` also includes the
+             *   ASA failure that triggered fallback, for example `["APPROVED",
+             *   "CUSTOMER_ASA_TIMEOUT"]`.
+             */
+            fun decisionMadeBy(decisionMadeBy: DecisionMadeBy?) =
+                decisionMadeBy(JsonField.ofNullable(decisionMadeBy))
+
+            /** Alias for calling [Builder.decisionMadeBy] with `decisionMadeBy.orElse(null)`. */
+            fun decisionMadeBy(decisionMadeBy: Optional<DecisionMadeBy>) =
+                decisionMadeBy(decisionMadeBy.getOrNull())
+
+            /**
+             * Sets [Builder.decisionMadeBy] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.decisionMadeBy] with a well-typed [DecisionMadeBy]
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun decisionMadeBy(decisionMadeBy: JsonField<DecisionMadeBy>) = apply {
+                this.decisionMadeBy = decisionMadeBy
+            }
 
             fun detailedResults(detailedResults: List<DetailedResult>) =
                 detailedResults(JsonField.of(detailedResults))
@@ -7307,6 +7374,7 @@ private constructor(
              * .amount()
              * .amounts()
              * .created()
+             * .decisionMadeBy()
              * .detailedResults()
              * .effectivePolarity()
              * .networkInfo()
@@ -7323,6 +7391,7 @@ private constructor(
                     checkRequired("amount", amount),
                     checkRequired("amounts", amounts),
                     checkRequired("created", created),
+                    checkRequired("decisionMadeBy", decisionMadeBy),
                     checkRequired("detailedResults", detailedResults).map { it.toImmutable() },
                     checkRequired("effectivePolarity", effectivePolarity),
                     checkRequired("networkInfo", networkInfo),
@@ -7355,6 +7424,7 @@ private constructor(
             amount()
             amounts().validate()
             created()
+            decisionMadeBy().ifPresent { it.validate() }
             detailedResults().forEach { it.validate() }
             effectivePolarity().validate()
             networkInfo().ifPresent { it.validate() }
@@ -7386,6 +7456,7 @@ private constructor(
                 (if (amount.asKnown().isPresent) 1 else 0) +
                 (amounts.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (created.asKnown().isPresent) 1 else 0) +
+                (decisionMadeBy.asKnown().getOrNull()?.validity() ?: 0) +
                 (detailedResults.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (effectivePolarity.asKnown().getOrNull()?.validity() ?: 0) +
                 (networkInfo.asKnown().getOrNull()?.validity() ?: 0) +
@@ -8434,6 +8505,171 @@ private constructor(
 
             override fun toString() =
                 "TransactionEventAmounts{cardholder=$cardholder, merchant=$merchant, settlement=$settlement, additionalProperties=$additionalProperties}"
+        }
+
+        /**
+         * Who decided this authorization. Null when the event carries no authorization decision.
+         * * `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your endpoint
+         *   did not return a decision and ASA fallback rules did not decide.
+         * * `CUSTOMER_RULES`: one of your Auth Rules.
+         * * `LITHIC_RULES`: Lithic, for example an account or card state check, a Lithic-managed
+         *   rule, or an approval with no ASA endpoint and no rule that declined or challenged.
+         * * `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be obtained from
+         *   your ASA endpoint. On approved events, `detailed_results` also includes the ASA failure
+         *   that triggered fallback, for example `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+         */
+        class DecisionMadeBy
+        @JsonCreator
+        private constructor(private val value: JsonField<String>) : Enum {
+
+            /**
+             * Returns this class instance's raw value.
+             *
+             * This is usually only useful if this instance was deserialized from data that doesn't
+             * match any known member, and you want to know that value. For example, if the SDK is
+             * on an older version than the API, then the API may respond with new members that the
+             * SDK is unaware of.
+             */
+            @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+            companion object {
+
+                @JvmField val CUSTOMER_ENDPOINT = of("CUSTOMER_ENDPOINT")
+
+                @JvmField val CUSTOMER_RULES = of("CUSTOMER_RULES")
+
+                @JvmField val LITHIC_RULES = of("LITHIC_RULES")
+
+                @JvmField val ASA_FALLBACK_RULES = of("ASA_FALLBACK_RULES")
+
+                @JvmStatic fun of(value: String) = DecisionMadeBy(JsonField.of(value))
+            }
+
+            /** An enum containing [DecisionMadeBy]'s known values. */
+            enum class Known {
+                CUSTOMER_ENDPOINT,
+                CUSTOMER_RULES,
+                LITHIC_RULES,
+                ASA_FALLBACK_RULES,
+            }
+
+            /**
+             * An enum containing [DecisionMadeBy]'s known values, as well as an [_UNKNOWN] member.
+             *
+             * An instance of [DecisionMadeBy] can contain an unknown value in a couple of cases:
+             * - It was deserialized from data that doesn't match any known member. For example, if
+             *   the SDK is on an older version than the API, then the API may respond with new
+             *   members that the SDK is unaware of.
+             * - It was constructed with an arbitrary value using the [of] method.
+             */
+            enum class Value {
+                CUSTOMER_ENDPOINT,
+                CUSTOMER_RULES,
+                LITHIC_RULES,
+                ASA_FALLBACK_RULES,
+                /**
+                 * An enum member indicating that [DecisionMadeBy] was instantiated with an unknown
+                 * value.
+                 */
+                _UNKNOWN,
+            }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value, or
+             * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+             *
+             * Use the [known] method instead if you're certain the value is always known or if you
+             * want to throw for the unknown case.
+             */
+            fun value(): Value =
+                when (this) {
+                    CUSTOMER_ENDPOINT -> Value.CUSTOMER_ENDPOINT
+                    CUSTOMER_RULES -> Value.CUSTOMER_RULES
+                    LITHIC_RULES -> Value.LITHIC_RULES
+                    ASA_FALLBACK_RULES -> Value.ASA_FALLBACK_RULES
+                    else -> Value._UNKNOWN
+                }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value.
+             *
+             * Use the [value] method instead if you're uncertain the value is always known and
+             * don't want to throw for the unknown case.
+             *
+             * @throws LithicInvalidDataException if this class instance's value is a not a known
+             *   member.
+             */
+            fun known(): Known =
+                when (this) {
+                    CUSTOMER_ENDPOINT -> Known.CUSTOMER_ENDPOINT
+                    CUSTOMER_RULES -> Known.CUSTOMER_RULES
+                    LITHIC_RULES -> Known.LITHIC_RULES
+                    ASA_FALLBACK_RULES -> Known.ASA_FALLBACK_RULES
+                    else -> throw LithicInvalidDataException("Unknown DecisionMadeBy: $value")
+                }
+
+            /**
+             * Returns this class instance's primitive wire representation.
+             *
+             * This differs from the [toString] method because that method is primarily for
+             * debugging and generally doesn't throw.
+             *
+             * @throws LithicInvalidDataException if this class instance's value does not have the
+             *   expected primitive type.
+             */
+            fun asString(): String =
+                _value().asString().orElseThrow {
+                    LithicInvalidDataException("Value is not a String")
+                }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws LithicInvalidDataException if any value type in this object doesn't match its
+             *   expected type.
+             */
+            fun validate(): DecisionMadeBy = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                known()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: LithicInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is DecisionMadeBy && value == other.value
+            }
+
+            override fun hashCode() = value.hashCode()
+
+            override fun toString() = value.toString()
         }
 
         class DetailedResult
@@ -10863,7 +11099,7 @@ private constructor(
             private val authRuleToken: JsonField<String>,
             private val explanation: JsonField<String>,
             private val name: JsonField<String>,
-            private val result: JsonField<DetailedResult>,
+            private val result: JsonField<Result>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -10876,16 +11112,14 @@ private constructor(
                 @ExcludeMissing
                 explanation: JsonField<String> = JsonMissing.of(),
                 @JsonProperty("name") @ExcludeMissing name: JsonField<String> = JsonMissing.of(),
-                @JsonProperty("result")
-                @ExcludeMissing
-                result: JsonField<DetailedResult> = JsonMissing.of(),
+                @JsonProperty("result") @ExcludeMissing result: JsonField<Result> = JsonMissing.of(),
             ) : this(authRuleToken, explanation, name, result, mutableMapOf())
 
             /**
-             * The Auth Rule Token associated with the rule from which the decline originated. If
-             * this is set to null, then the decline was not associated with a customer-configured
-             * Auth Rule. This may happen in cases where a transaction is declined due to a
-             * Lithic-configured security or compliance rule, for example.
+             * The Auth Rule Token associated with the rule. If this is set to null, then the result
+             * was not associated with a customer-configured Auth Rule. This may happen in cases
+             * where a transaction is declined due to a Lithic-configured security or compliance
+             * rule, for example.
              *
              * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if
              *   the server responded with an unexpected value).
@@ -10893,7 +11127,7 @@ private constructor(
             fun authRuleToken(): Optional<String> = authRuleToken.getOptional("auth_rule_token")
 
             /**
-             * A human-readable explanation outlining the motivation for the rule's decline.
+             * A human-readable explanation of the rule's result, if the rule provided one.
              *
              * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if
              *   the server responded with an unexpected value).
@@ -10909,13 +11143,16 @@ private constructor(
             fun name(): Optional<String> = name.getOptional("name")
 
             /**
-             * The detailed_result associated with this rule's decline.
+             * The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when it
+             * approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and otherwise
+             * the detailed_result of its challenge or decline. `PARTIALLY_APPROVED` and
+             * `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
              *
              * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
              *   value).
              */
-            fun result(): DetailedResult = result.getRequired("result")
+            fun result(): Result = result.getRequired("result")
 
             /**
              * Returns the raw JSON value of [authRuleToken].
@@ -10949,9 +11186,7 @@ private constructor(
              *
              * Unlike [result], this method doesn't throw if the JSON field has an unexpected type.
              */
-            @JsonProperty("result")
-            @ExcludeMissing
-            fun _result(): JsonField<DetailedResult> = result
+            @JsonProperty("result") @ExcludeMissing fun _result(): JsonField<Result> = result
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -10987,7 +11222,7 @@ private constructor(
                 private var authRuleToken: JsonField<String>? = null
                 private var explanation: JsonField<String>? = null
                 private var name: JsonField<String>? = null
-                private var result: JsonField<DetailedResult>? = null
+                private var result: JsonField<Result>? = null
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
@@ -11000,10 +11235,10 @@ private constructor(
                 }
 
                 /**
-                 * The Auth Rule Token associated with the rule from which the decline originated.
-                 * If this is set to null, then the decline was not associated with a
-                 * customer-configured Auth Rule. This may happen in cases where a transaction is
-                 * declined due to a Lithic-configured security or compliance rule, for example.
+                 * The Auth Rule Token associated with the rule. If this is set to null, then the
+                 * result was not associated with a customer-configured Auth Rule. This may happen
+                 * in cases where a transaction is declined due to a Lithic-configured security or
+                 * compliance rule, for example.
                  */
                 fun authRuleToken(authRuleToken: String?) =
                     authRuleToken(JsonField.ofNullable(authRuleToken))
@@ -11023,7 +11258,7 @@ private constructor(
                     this.authRuleToken = authRuleToken
                 }
 
-                /** A human-readable explanation outlining the motivation for the rule's decline. */
+                /** A human-readable explanation of the rule's result, if the rule provided one. */
                 fun explanation(explanation: String?) =
                     explanation(JsonField.ofNullable(explanation))
 
@@ -11057,17 +11292,22 @@ private constructor(
                  */
                 fun name(name: JsonField<String>) = apply { this.name = name }
 
-                /** The detailed_result associated with this rule's decline. */
-                fun result(result: DetailedResult) = result(JsonField.of(result))
+                /**
+                 * The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
+                 * it approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and
+                 * otherwise the detailed_result of its challenge or decline. `PARTIALLY_APPROVED`
+                 * and `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
+                 */
+                fun result(result: Result) = result(JsonField.of(result))
 
                 /**
                  * Sets [Builder.result] to an arbitrary JSON value.
                  *
-                 * You should usually call [Builder.result] with a well-typed [DetailedResult] value
+                 * You should usually call [Builder.result] with a well-typed [Result] value
                  * instead. This method is primarily for setting the field to an undocumented or not
                  * yet supported value.
                  */
-                fun result(result: JsonField<DetailedResult>) = apply { this.result = result }
+                fun result(result: JsonField<Result>) = apply { this.result = result }
 
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
@@ -11161,10 +11401,14 @@ private constructor(
                     (if (name.asKnown().isPresent) 1 else 0) +
                     (result.asKnown().getOrNull()?.validity() ?: 0)
 
-            /** The detailed_result associated with this rule's decline. */
-            class DetailedResult
-            @JsonCreator
-            private constructor(private val value: JsonField<String>) : Enum {
+            /**
+             * The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when it
+             * approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and otherwise
+             * the detailed_result of its challenge or decline. `PARTIALLY_APPROVED` and
+             * `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
+             */
+            class Result @JsonCreator private constructor(private val value: JsonField<String>) :
+                Enum {
 
                 /**
                  * Returns this class instance's raw value.
@@ -11312,10 +11556,14 @@ private constructor(
 
                     @JvmField val CARDHOLDER_CHALLENGE_FAILED = of("CARDHOLDER_CHALLENGE_FAILED")
 
-                    @JvmStatic fun of(value: String) = DetailedResult(JsonField.of(value))
+                    @JvmField val PARTIALLY_APPROVED = of("PARTIALLY_APPROVED")
+
+                    @JvmField val HOLD_ADJUSTED = of("HOLD_ADJUSTED")
+
+                    @JvmStatic fun of(value: String) = Result(JsonField.of(value))
                 }
 
-                /** An enum containing [DetailedResult]'s known values. */
+                /** An enum containing [Result]'s known values. */
                 enum class Known {
                     ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED,
                     ACCOUNT_DELINQUENT,
@@ -11375,14 +11623,14 @@ private constructor(
                     VEHICLE_NUMBER_INVALID,
                     CARDHOLDER_CHALLENGED,
                     CARDHOLDER_CHALLENGE_FAILED,
+                    PARTIALLY_APPROVED,
+                    HOLD_ADJUSTED,
                 }
 
                 /**
-                 * An enum containing [DetailedResult]'s known values, as well as an [_UNKNOWN]
-                 * member.
+                 * An enum containing [Result]'s known values, as well as an [_UNKNOWN] member.
                  *
-                 * An instance of [DetailedResult] can contain an unknown value in a couple of
-                 * cases:
+                 * An instance of [Result] can contain an unknown value in a couple of cases:
                  * - It was deserialized from data that doesn't match any known member. For example,
                  *   if the SDK is on an older version than the API, then the API may respond with
                  *   new members that the SDK is unaware of.
@@ -11447,9 +11695,11 @@ private constructor(
                     VEHICLE_NUMBER_INVALID,
                     CARDHOLDER_CHALLENGED,
                     CARDHOLDER_CHALLENGE_FAILED,
+                    PARTIALLY_APPROVED,
+                    HOLD_ADJUSTED,
                     /**
-                     * An enum member indicating that [DetailedResult] was instantiated with an
-                     * unknown value.
+                     * An enum member indicating that [Result] was instantiated with an unknown
+                     * value.
                      */
                     _UNKNOWN,
                 }
@@ -11529,6 +11779,8 @@ private constructor(
                         VEHICLE_NUMBER_INVALID -> Value.VEHICLE_NUMBER_INVALID
                         CARDHOLDER_CHALLENGED -> Value.CARDHOLDER_CHALLENGED
                         CARDHOLDER_CHALLENGE_FAILED -> Value.CARDHOLDER_CHALLENGE_FAILED
+                        PARTIALLY_APPROVED -> Value.PARTIALLY_APPROVED
+                        HOLD_ADJUSTED -> Value.HOLD_ADJUSTED
                         else -> Value._UNKNOWN
                     }
 
@@ -11609,7 +11861,9 @@ private constructor(
                         VEHICLE_NUMBER_INVALID -> Known.VEHICLE_NUMBER_INVALID
                         CARDHOLDER_CHALLENGED -> Known.CARDHOLDER_CHALLENGED
                         CARDHOLDER_CHALLENGE_FAILED -> Known.CARDHOLDER_CHALLENGE_FAILED
-                        else -> throw LithicInvalidDataException("Unknown DetailedResult: $value")
+                        PARTIALLY_APPROVED -> Known.PARTIALLY_APPROVED
+                        HOLD_ADJUSTED -> Known.HOLD_ADJUSTED
+                        else -> throw LithicInvalidDataException("Unknown Result: $value")
                     }
 
                 /**
@@ -11638,7 +11892,7 @@ private constructor(
                  * @throws LithicInvalidDataException if any value type in this object doesn't match
                  *   its expected type.
                  */
-                fun validate(): DetailedResult = apply {
+                fun validate(): Result = apply {
                     if (validated) {
                         return@apply
                     }
@@ -11668,7 +11922,7 @@ private constructor(
                         return true
                     }
 
-                    return other is DetailedResult && value == other.value
+                    return other is Result && value == other.value
                 }
 
                 override fun hashCode() = value.hashCode()
@@ -13118,6 +13372,7 @@ private constructor(
                 amount == other.amount &&
                 amounts == other.amounts &&
                 created == other.created &&
+                decisionMadeBy == other.decisionMadeBy &&
                 detailedResults == other.detailedResults &&
                 effectivePolarity == other.effectivePolarity &&
                 networkInfo == other.networkInfo &&
@@ -13135,6 +13390,7 @@ private constructor(
                 amount,
                 amounts,
                 created,
+                decisionMadeBy,
                 detailedResults,
                 effectivePolarity,
                 networkInfo,
@@ -13150,7 +13406,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "TransactionEvent{token=$token, amount=$amount, amounts=$amounts, created=$created, detailedResults=$detailedResults, effectivePolarity=$effectivePolarity, networkInfo=$networkInfo, result=$result, ruleResults=$ruleResults, type=$type, accountType=$accountType, networkSpecificData=$networkSpecificData, additionalProperties=$additionalProperties}"
+            "TransactionEvent{token=$token, amount=$amount, amounts=$amounts, created=$created, decisionMadeBy=$decisionMadeBy, detailedResults=$detailedResults, effectivePolarity=$effectivePolarity, networkInfo=$networkInfo, result=$result, ruleResults=$ruleResults, type=$type, accountType=$accountType, networkSpecificData=$networkSpecificData, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {
