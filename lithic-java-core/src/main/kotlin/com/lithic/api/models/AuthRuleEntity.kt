@@ -38,8 +38,9 @@ import kotlin.jvm.optionals.getOrNull
  * - `CARD_TAG`: every card that carries the given tag (`key` and `value`).
  *
  * `CARD` and `CARD_TAG` entities can only be used with rules on the `AUTHORIZATION`,
- * `THREE_DS_AUTHENTICATION`, `TOKENIZATION` and `CARD_TRANSACTION_UPDATE` event streams. Rules on
- * the other event streams accept `PROGRAM`, `ACCOUNT` and `BUSINESS_ACCOUNT` only.
+ * `ASA_FALLBACK_AUTHORIZATION`, `THREE_DS_AUTHENTICATION`, `TOKENIZATION` and
+ * `CARD_TRANSACTION_UPDATE` event streams. Rules on the other event streams accept `PROGRAM`,
+ * `ACCOUNT` and `BUSINESS_ACCOUNT` only.
  */
 @JsonDeserialize(using = AuthRuleEntity.Deserializer::class)
 @JsonSerialize(using = AuthRuleEntity.Serializer::class)

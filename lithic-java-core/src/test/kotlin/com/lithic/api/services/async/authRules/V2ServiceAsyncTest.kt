@@ -4,6 +4,7 @@ package com.lithic.api.services.async.authRules
 
 import com.lithic.api.TestServerExtension
 import com.lithic.api.client.okhttp.LithicOkHttpClientAsync
+import com.lithic.api.core.JsonValue
 import com.lithic.api.models.AuthRuleEntities
 import com.lithic.api.models.AuthRuleEntity
 import com.lithic.api.models.AuthRuleV2CreateParams
@@ -62,10 +63,20 @@ internal class V2ServiceAsyncTest {
                                 VelocityLimitFilters.builder()
                                     .addExcludeCountry("USD")
                                     .addExcludeMcc("5542")
+                                    .excludeTags(
+                                        VelocityLimitFilters.ExcludeTags.builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
+                                    )
                                     .addIncludeCountry("USD")
                                     .addIncludeMcc("5542")
                                     .addIncludePanEntryMode(
                                         VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
+                                    )
+                                    .includeTags(
+                                        VelocityLimitFilters.IncludeTags.builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
                                     )
                                     .build()
                             )
@@ -195,10 +206,20 @@ internal class V2ServiceAsyncTest {
                                 VelocityLimitFilters.builder()
                                     .addExcludeCountry("USD")
                                     .addExcludeMcc("5542")
+                                    .excludeTags(
+                                        VelocityLimitFilters.ExcludeTags.builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
+                                    )
                                     .addIncludeCountry("USD")
                                     .addIncludeMcc("5542")
                                     .addIncludePanEntryMode(
                                         VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
+                                    )
+                                    .includeTags(
+                                        VelocityLimitFilters.IncludeTags.builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
                                     )
                                     .build()
                             )

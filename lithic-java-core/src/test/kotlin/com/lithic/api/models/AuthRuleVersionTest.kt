@@ -3,6 +3,7 @@
 package com.lithic.api.models
 
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
+import com.lithic.api.core.JsonValue
 import com.lithic.api.core.jsonMapper
 import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
@@ -28,10 +29,20 @@ internal class AuthRuleVersionTest {
                             VelocityLimitFilters.builder()
                                 .addExcludeCountry("USD")
                                 .addExcludeMcc("5542")
+                                .excludeTags(
+                                    VelocityLimitFilters.ExcludeTags.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .addIncludeCountry("USD")
                                 .addIncludeMcc("5542")
                                 .addIncludePanEntryMode(
                                     VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
+                                )
+                                .includeTags(
+                                    VelocityLimitFilters.IncludeTags.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
                                 )
                                 .build()
                         )
@@ -62,10 +73,20 @@ internal class AuthRuleVersionTest {
                             VelocityLimitFilters.builder()
                                 .addExcludeCountry("USD")
                                 .addExcludeMcc("5542")
+                                .excludeTags(
+                                    VelocityLimitFilters.ExcludeTags.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .addIncludeCountry("USD")
                                 .addIncludeMcc("5542")
                                 .addIncludePanEntryMode(
                                     VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
+                                )
+                                .includeTags(
+                                    VelocityLimitFilters.IncludeTags.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
                                 )
                                 .build()
                         )
@@ -99,10 +120,20 @@ internal class AuthRuleVersionTest {
                             VelocityLimitFilters.builder()
                                 .addExcludeCountry("USD")
                                 .addExcludeMcc("5542")
+                                .excludeTags(
+                                    VelocityLimitFilters.ExcludeTags.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .addIncludeCountry("USD")
                                 .addIncludeMcc("5542")
                                 .addIncludePanEntryMode(
                                     VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
+                                )
+                                .includeTags(
+                                    VelocityLimitFilters.IncludeTags.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
                                 )
                                 .build()
                         )

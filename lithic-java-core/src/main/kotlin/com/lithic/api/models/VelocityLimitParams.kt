@@ -72,12 +72,18 @@ private constructor(
     /**
      * The scope the velocity is calculated for
      *
+     * `PROGRAM` counts every transaction in the program. Velocity limit rules accept it only on the
+     * ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most one day.
+     *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
     fun scope(): VelocityScope = scope.getRequired("scope")
 
     /**
+     * Tags are set after a transaction is decided, so `include_tags` and `exclude_tags` don't
+     * filter the transaction being evaluated.
+     *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
@@ -275,7 +281,12 @@ private constructor(
         fun period(fixedWindowYear: VelocityLimitPeriod.FixedWindowYear) =
             period(VelocityLimitPeriod.ofFixedWindowYear(fixedWindowYear))
 
-        /** The scope the velocity is calculated for */
+        /**
+         * The scope the velocity is calculated for
+         *
+         * `PROGRAM` counts every transaction in the program. Velocity limit rules accept it only on
+         * the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most one day.
+         */
         fun scope(scope: VelocityScope) = scope(JsonField.of(scope))
 
         /**
@@ -287,6 +298,10 @@ private constructor(
          */
         fun scope(scope: JsonField<VelocityScope>) = apply { this.scope = scope }
 
+        /**
+         * Tags are set after a transaction is decided, so `include_tags` and `exclude_tags` don't
+         * filter the transaction being evaluated.
+         */
         fun filters(filters: VelocityLimitFilters) = filters(JsonField.of(filters))
 
         /**
@@ -506,7 +521,12 @@ private constructor(
             (if (limitCashCount.asKnown().isPresent) 1 else 0) +
             (if (limitCount.asKnown().isPresent) 1 else 0)
 
-    /** The scope the velocity is calculated for */
+    /**
+     * The scope the velocity is calculated for
+     *
+     * `PROGRAM` counts every transaction in the program. Velocity limit rules accept it only on the
+     * ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most one day.
+     */
     class VelocityScope @JsonCreator private constructor(private val value: JsonField<String>) :
         Enum {
 
@@ -526,6 +546,8 @@ private constructor(
 
             @JvmField val ACCOUNT = of("ACCOUNT")
 
+            @JvmField val PROGRAM = of("PROGRAM")
+
             @JvmStatic fun of(value: String) = VelocityScope(JsonField.of(value))
         }
 
@@ -533,6 +555,7 @@ private constructor(
         enum class Known {
             CARD,
             ACCOUNT,
+            PROGRAM,
         }
 
         /**
@@ -547,6 +570,7 @@ private constructor(
         enum class Value {
             CARD,
             ACCOUNT,
+            PROGRAM,
             /**
              * An enum member indicating that [VelocityScope] was instantiated with an unknown
              * value.
@@ -565,6 +589,7 @@ private constructor(
             when (this) {
                 CARD -> Value.CARD
                 ACCOUNT -> Value.ACCOUNT
+                PROGRAM -> Value.PROGRAM
                 else -> Value._UNKNOWN
             }
 
@@ -581,6 +606,7 @@ private constructor(
             when (this) {
                 CARD -> Known.CARD
                 ACCOUNT -> Known.ACCOUNT
+                PROGRAM -> Known.PROGRAM
                 else -> throw LithicInvalidDataException("Unknown VelocityScope: $value")
             }
 

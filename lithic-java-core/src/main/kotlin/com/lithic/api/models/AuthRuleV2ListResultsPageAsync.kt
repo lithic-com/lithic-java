@@ -54,6 +54,12 @@ private constructor(
                                 ): Optional<String> =
                                     authorizationResult._token().getOptional("token")
 
+                                override fun visitAsaFallbackAuthorizationResult(
+                                    asaFallbackAuthorizationResult:
+                                        V2ListResultsResponse.AsaFallbackAuthorizationResult
+                                ): Optional<String> =
+                                    asaFallbackAuthorizationResult._token().getOptional("token")
+
                                 override fun visitAuthentication3dsResult(
                                     authentication3dsResult:
                                         V2ListResultsResponse.Authentication3dsResult
@@ -96,6 +102,12 @@ private constructor(
                                     authorizationResult: V2ListResultsResponse.AuthorizationResult
                                 ): Optional<String> =
                                     authorizationResult._token().getOptional("token")
+
+                                override fun visitAsaFallbackAuthorizationResult(
+                                    asaFallbackAuthorizationResult:
+                                        V2ListResultsResponse.AsaFallbackAuthorizationResult
+                                ): Optional<String> =
+                                    asaFallbackAuthorizationResult._token().getOptional("token")
 
                                 override fun visitAuthentication3dsResult(
                                     authentication3dsResult:

@@ -139,6 +139,19 @@ private constructor(
 
         /**
          * Alias for calling [addData] with
+         * `V2ListResultsResponse.ofAsaFallbackAuthorizationResult(asaFallbackAuthorizationResult)`.
+         */
+        fun addData(
+            asaFallbackAuthorizationResult: V2ListResultsResponse.AsaFallbackAuthorizationResult
+        ) =
+            addData(
+                V2ListResultsResponse.ofAsaFallbackAuthorizationResult(
+                    asaFallbackAuthorizationResult
+                )
+            )
+
+        /**
+         * Alias for calling [addData] with
          * `V2ListResultsResponse.ofAuthentication3dsResult(authentication3dsResult)`.
          */
         fun addData(authentication3dsResult: V2ListResultsResponse.Authentication3dsResult) =

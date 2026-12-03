@@ -24,9 +24,11 @@ class VelocityLimitFilters
 private constructor(
     private val excludeCountries: JsonField<List<String>>,
     private val excludeMccs: JsonField<List<String>>,
+    private val excludeTags: JsonField<ExcludeTags>,
     private val includeCountries: JsonField<List<String>>,
     private val includeMccs: JsonField<List<String>>,
     private val includePanEntryModes: JsonField<List<IncludePanEntryMode>>,
+    private val includeTags: JsonField<IncludeTags>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -38,6 +40,9 @@ private constructor(
         @JsonProperty("exclude_mccs")
         @ExcludeMissing
         excludeMccs: JsonField<List<String>> = JsonMissing.of(),
+        @JsonProperty("exclude_tags")
+        @ExcludeMissing
+        excludeTags: JsonField<ExcludeTags> = JsonMissing.of(),
         @JsonProperty("include_countries")
         @ExcludeMissing
         includeCountries: JsonField<List<String>> = JsonMissing.of(),
@@ -47,12 +52,17 @@ private constructor(
         @JsonProperty("include_pan_entry_modes")
         @ExcludeMissing
         includePanEntryModes: JsonField<List<IncludePanEntryMode>> = JsonMissing.of(),
+        @JsonProperty("include_tags")
+        @ExcludeMissing
+        includeTags: JsonField<IncludeTags> = JsonMissing.of(),
     ) : this(
         excludeCountries,
         excludeMccs,
+        excludeTags,
         includeCountries,
         includeMccs,
         includePanEntryModes,
+        includeTags,
         mutableMapOf(),
     )
 
@@ -74,6 +84,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun excludeMccs(): Optional<List<String>> = excludeMccs.getOptional("exclude_mccs")
+
+    /**
+     * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
+     * specified tag key-value pairs will be excluded from the calculated velocity.
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun excludeTags(): Optional<ExcludeTags> = excludeTags.getOptional("exclude_tags")
 
     /**
      * ISO-3166-1 alpha-3 Country Codes to include in the velocity calculation. Transactions not
@@ -105,6 +124,15 @@ private constructor(
         includePanEntryModes.getOptional("include_pan_entry_modes")
 
     /**
+     * Tag key-value pairs to include in the velocity calculation. Only transactions matching all
+     * specified tag key-value pairs will be included in the calculated velocity.
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun includeTags(): Optional<IncludeTags> = includeTags.getOptional("include_tags")
+
+    /**
      * Returns the raw JSON value of [excludeCountries].
      *
      * Unlike [excludeCountries], this method doesn't throw if the JSON field has an unexpected
@@ -122,6 +150,15 @@ private constructor(
     @JsonProperty("exclude_mccs")
     @ExcludeMissing
     fun _excludeMccs(): JsonField<List<String>> = excludeMccs
+
+    /**
+     * Returns the raw JSON value of [excludeTags].
+     *
+     * Unlike [excludeTags], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("exclude_tags")
+    @ExcludeMissing
+    fun _excludeTags(): JsonField<ExcludeTags> = excludeTags
 
     /**
      * Returns the raw JSON value of [includeCountries].
@@ -152,6 +189,15 @@ private constructor(
     @ExcludeMissing
     fun _includePanEntryModes(): JsonField<List<IncludePanEntryMode>> = includePanEntryModes
 
+    /**
+     * Returns the raw JSON value of [includeTags].
+     *
+     * Unlike [includeTags], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("include_tags")
+    @ExcludeMissing
+    fun _includeTags(): JsonField<IncludeTags> = includeTags
+
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
         additionalProperties.put(key, value)
@@ -175,19 +221,23 @@ private constructor(
 
         private var excludeCountries: JsonField<MutableList<String>>? = null
         private var excludeMccs: JsonField<MutableList<String>>? = null
+        private var excludeTags: JsonField<ExcludeTags> = JsonMissing.of()
         private var includeCountries: JsonField<MutableList<String>>? = null
         private var includeMccs: JsonField<MutableList<String>>? = null
         private var includePanEntryModes: JsonField<MutableList<IncludePanEntryMode>>? = null
+        private var includeTags: JsonField<IncludeTags> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
         internal fun from(velocityLimitFilters: VelocityLimitFilters) = apply {
             excludeCountries = velocityLimitFilters.excludeCountries.map { it.toMutableList() }
             excludeMccs = velocityLimitFilters.excludeMccs.map { it.toMutableList() }
+            excludeTags = velocityLimitFilters.excludeTags
             includeCountries = velocityLimitFilters.includeCountries.map { it.toMutableList() }
             includeMccs = velocityLimitFilters.includeMccs.map { it.toMutableList() }
             includePanEntryModes =
                 velocityLimitFilters.includePanEntryModes.map { it.toMutableList() }
+            includeTags = velocityLimitFilters.includeTags
             additionalProperties = velocityLimitFilters.additionalProperties.toMutableMap()
         }
 
@@ -255,6 +305,26 @@ private constructor(
                 (excludeMccs ?: JsonField.of(mutableListOf())).also {
                     checkKnown("excludeMccs", it).add(excludeMcc)
                 }
+        }
+
+        /**
+         * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
+         * specified tag key-value pairs will be excluded from the calculated velocity.
+         */
+        fun excludeTags(excludeTags: ExcludeTags?) = excludeTags(JsonField.ofNullable(excludeTags))
+
+        /** Alias for calling [Builder.excludeTags] with `excludeTags.orElse(null)`. */
+        fun excludeTags(excludeTags: Optional<ExcludeTags>) = excludeTags(excludeTags.getOrNull())
+
+        /**
+         * Sets [Builder.excludeTags] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.excludeTags] with a well-typed [ExcludeTags] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun excludeTags(excludeTags: JsonField<ExcludeTags>) = apply {
+            this.excludeTags = excludeTags
         }
 
         /**
@@ -361,6 +431,26 @@ private constructor(
                 }
         }
 
+        /**
+         * Tag key-value pairs to include in the velocity calculation. Only transactions matching
+         * all specified tag key-value pairs will be included in the calculated velocity.
+         */
+        fun includeTags(includeTags: IncludeTags?) = includeTags(JsonField.ofNullable(includeTags))
+
+        /** Alias for calling [Builder.includeTags] with `includeTags.orElse(null)`. */
+        fun includeTags(includeTags: Optional<IncludeTags>) = includeTags(includeTags.getOrNull())
+
+        /**
+         * Sets [Builder.includeTags] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.includeTags] with a well-typed [IncludeTags] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun includeTags(includeTags: JsonField<IncludeTags>) = apply {
+            this.includeTags = includeTags
+        }
+
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -389,9 +479,11 @@ private constructor(
             VelocityLimitFilters(
                 (excludeCountries ?: JsonMissing.of()).map { it.toImmutable() },
                 (excludeMccs ?: JsonMissing.of()).map { it.toImmutable() },
+                excludeTags,
                 (includeCountries ?: JsonMissing.of()).map { it.toImmutable() },
                 (includeMccs ?: JsonMissing.of()).map { it.toImmutable() },
                 (includePanEntryModes ?: JsonMissing.of()).map { it.toImmutable() },
+                includeTags,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -413,9 +505,11 @@ private constructor(
 
         excludeCountries()
         excludeMccs()
+        excludeTags().ifPresent { it.validate() }
         includeCountries()
         includeMccs()
         includePanEntryModes().ifPresent { it.forEach { it.validate() } }
+        includeTags().ifPresent { it.validate() }
         validated = true
     }
 
@@ -436,9 +530,123 @@ private constructor(
     internal fun validity(): Int =
         (excludeCountries.asKnown().getOrNull()?.size ?: 0) +
             (excludeMccs.asKnown().getOrNull()?.size ?: 0) +
+            (excludeTags.asKnown().getOrNull()?.validity() ?: 0) +
             (includeCountries.asKnown().getOrNull()?.size ?: 0) +
             (includeMccs.asKnown().getOrNull()?.size ?: 0) +
-            (includePanEntryModes.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+            (includePanEntryModes.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (includeTags.asKnown().getOrNull()?.validity() ?: 0)
+
+    /**
+     * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
+     * specified tag key-value pairs will be excluded from the calculated velocity.
+     */
+    class ExcludeTags
+    @JsonCreator
+    private constructor(
+        @com.fasterxml.jackson.annotation.JsonValue
+        private val additionalProperties: Map<String, JsonValue>
+    ) {
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /** Returns a mutable builder for constructing an instance of [ExcludeTags]. */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [ExcludeTags]. */
+        class Builder internal constructor() {
+
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(excludeTags: ExcludeTags) = apply {
+                additionalProperties = excludeTags.additionalProperties.toMutableMap()
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [ExcludeTags].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             */
+            fun build(): ExcludeTags = ExcludeTags(additionalProperties.toImmutable())
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LithicInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): ExcludeTags = apply {
+            if (validated) {
+                return@apply
+            }
+
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LithicInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is ExcludeTags && additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() = "ExcludeTags{additionalProperties=$additionalProperties}"
+    }
 
     class IncludePanEntryMode
     @JsonCreator
@@ -657,6 +865,118 @@ private constructor(
         override fun toString() = value.toString()
     }
 
+    /**
+     * Tag key-value pairs to include in the velocity calculation. Only transactions matching all
+     * specified tag key-value pairs will be included in the calculated velocity.
+     */
+    class IncludeTags
+    @JsonCreator
+    private constructor(
+        @com.fasterxml.jackson.annotation.JsonValue
+        private val additionalProperties: Map<String, JsonValue>
+    ) {
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /** Returns a mutable builder for constructing an instance of [IncludeTags]. */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [IncludeTags]. */
+        class Builder internal constructor() {
+
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(includeTags: IncludeTags) = apply {
+                additionalProperties = includeTags.additionalProperties.toMutableMap()
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [IncludeTags].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             */
+            fun build(): IncludeTags = IncludeTags(additionalProperties.toImmutable())
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LithicInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): IncludeTags = apply {
+            if (validated) {
+                return@apply
+            }
+
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LithicInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is IncludeTags && additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() = "IncludeTags{additionalProperties=$additionalProperties}"
+    }
+
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -665,9 +985,11 @@ private constructor(
         return other is VelocityLimitFilters &&
             excludeCountries == other.excludeCountries &&
             excludeMccs == other.excludeMccs &&
+            excludeTags == other.excludeTags &&
             includeCountries == other.includeCountries &&
             includeMccs == other.includeMccs &&
             includePanEntryModes == other.includePanEntryModes &&
+            includeTags == other.includeTags &&
             additionalProperties == other.additionalProperties
     }
 
@@ -675,9 +997,11 @@ private constructor(
         Objects.hash(
             excludeCountries,
             excludeMccs,
+            excludeTags,
             includeCountries,
             includeMccs,
             includePanEntryModes,
+            includeTags,
             additionalProperties,
         )
     }
@@ -685,5 +1009,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "VelocityLimitFilters{excludeCountries=$excludeCountries, excludeMccs=$excludeMccs, includeCountries=$includeCountries, includeMccs=$includeMccs, includePanEntryModes=$includePanEntryModes, additionalProperties=$additionalProperties}"
+        "VelocityLimitFilters{excludeCountries=$excludeCountries, excludeMccs=$excludeMccs, excludeTags=$excludeTags, includeCountries=$includeCountries, includeMccs=$includeMccs, includePanEntryModes=$includePanEntryModes, includeTags=$includeTags, additionalProperties=$additionalProperties}"
 }

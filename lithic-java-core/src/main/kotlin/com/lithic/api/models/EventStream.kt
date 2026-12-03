@@ -35,6 +35,8 @@ class EventStream @JsonCreator private constructor(private val value: JsonField<
 
         @JvmField val ACH_PAYMENT_UPDATE = of("ACH_PAYMENT_UPDATE")
 
+        @JvmField val ASA_FALLBACK_AUTHORIZATION = of("ASA_FALLBACK_AUTHORIZATION")
+
         @JvmStatic fun of(value: String) = EventStream(JsonField.of(value))
     }
 
@@ -47,6 +49,7 @@ class EventStream @JsonCreator private constructor(private val value: JsonField<
         ACH_DEBIT_RECEIPT,
         CARD_TRANSACTION_UPDATE,
         ACH_PAYMENT_UPDATE,
+        ASA_FALLBACK_AUTHORIZATION,
     }
 
     /**
@@ -66,6 +69,7 @@ class EventStream @JsonCreator private constructor(private val value: JsonField<
         ACH_DEBIT_RECEIPT,
         CARD_TRANSACTION_UPDATE,
         ACH_PAYMENT_UPDATE,
+        ASA_FALLBACK_AUTHORIZATION,
         /** An enum member indicating that [EventStream] was instantiated with an unknown value. */
         _UNKNOWN,
     }
@@ -86,6 +90,7 @@ class EventStream @JsonCreator private constructor(private val value: JsonField<
             ACH_DEBIT_RECEIPT -> Value.ACH_DEBIT_RECEIPT
             CARD_TRANSACTION_UPDATE -> Value.CARD_TRANSACTION_UPDATE
             ACH_PAYMENT_UPDATE -> Value.ACH_PAYMENT_UPDATE
+            ASA_FALLBACK_AUTHORIZATION -> Value.ASA_FALLBACK_AUTHORIZATION
             else -> Value._UNKNOWN
         }
 
@@ -106,6 +111,7 @@ class EventStream @JsonCreator private constructor(private val value: JsonField<
             ACH_DEBIT_RECEIPT -> Known.ACH_DEBIT_RECEIPT
             CARD_TRANSACTION_UPDATE -> Known.CARD_TRANSACTION_UPDATE
             ACH_PAYMENT_UPDATE -> Known.ACH_PAYMENT_UPDATE
+            ASA_FALLBACK_AUTHORIZATION -> Known.ASA_FALLBACK_AUTHORIZATION
             else -> throw LithicInvalidDataException("Unknown EventStream: $value")
         }
 

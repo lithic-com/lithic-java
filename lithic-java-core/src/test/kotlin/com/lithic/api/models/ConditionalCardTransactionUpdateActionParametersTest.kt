@@ -35,11 +35,6 @@ internal class ConditionalCardTransactionUpdateActionParametersTest {
                                     SpendVelocityFilters.builder()
                                         .addExcludeCountry("USD")
                                         .addExcludeMcc("5542")
-                                        .addIncludeCountry("USD")
-                                        .addIncludeMcc("5542")
-                                        .addIncludePanEntryMode(
-                                            VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
-                                        )
                                         .excludeTags(
                                             SpendVelocityFilters.ExcludeTags.builder()
                                                 .putAdditionalProperty(
@@ -47,6 +42,11 @@ internal class ConditionalCardTransactionUpdateActionParametersTest {
                                                     JsonValue.from("string"),
                                                 )
                                                 .build()
+                                        )
+                                        .addIncludeCountry("USD")
+                                        .addIncludeMcc("5542")
+                                        .addIncludePanEntryMode(
+                                            SpendVelocityFilters.IncludePanEntryMode.AUTO_ENTRY
                                         )
                                         .includeTags(
                                             SpendVelocityFilters.IncludeTags.builder()
@@ -113,15 +113,15 @@ internal class ConditionalCardTransactionUpdateActionParametersTest {
                                 SpendVelocityFilters.builder()
                                     .addExcludeCountry("USD")
                                     .addExcludeMcc("5542")
-                                    .addIncludeCountry("USD")
-                                    .addIncludeMcc("5542")
-                                    .addIncludePanEntryMode(
-                                        VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
-                                    )
                                     .excludeTags(
                                         SpendVelocityFilters.ExcludeTags.builder()
                                             .putAdditionalProperty("foo", JsonValue.from("string"))
                                             .build()
+                                    )
+                                    .addIncludeCountry("USD")
+                                    .addIncludeMcc("5542")
+                                    .addIncludePanEntryMode(
+                                        SpendVelocityFilters.IncludePanEntryMode.AUTO_ENTRY
                                     )
                                     .includeTags(
                                         SpendVelocityFilters.IncludeTags.builder()
@@ -186,11 +186,6 @@ internal class ConditionalCardTransactionUpdateActionParametersTest {
                                     SpendVelocityFilters.builder()
                                         .addExcludeCountry("USD")
                                         .addExcludeMcc("5542")
-                                        .addIncludeCountry("USD")
-                                        .addIncludeMcc("5542")
-                                        .addIncludePanEntryMode(
-                                            VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
-                                        )
                                         .excludeTags(
                                             SpendVelocityFilters.ExcludeTags.builder()
                                                 .putAdditionalProperty(
@@ -198,6 +193,11 @@ internal class ConditionalCardTransactionUpdateActionParametersTest {
                                                     JsonValue.from("string"),
                                                 )
                                                 .build()
+                                        )
+                                        .addIncludeCountry("USD")
+                                        .addIncludeMcc("5542")
+                                        .addIncludePanEntryMode(
+                                            SpendVelocityFilters.IncludePanEntryMode.AUTO_ENTRY
                                         )
                                         .includeTags(
                                             SpendVelocityFilters.IncludeTags.builder()

@@ -50,6 +50,7 @@ internal class V2ListResultsResponseTest {
         val v2ListResultsResponse = V2ListResultsResponse.ofAuthorizationResult(authorizationResult)
 
         assertThat(v2ListResultsResponse.authorizationResult()).contains(authorizationResult)
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult()).isEmpty
         assertThat(v2ListResultsResponse.authentication3dsResult()).isEmpty
         assertThat(v2ListResultsResponse.tokenizationResult()).isEmpty
         assertThat(v2ListResultsResponse.achResult()).isEmpty
@@ -104,6 +105,101 @@ internal class V2ListResultsResponseTest {
     }
 
     @Test
+    fun ofAsaFallbackAuthorizationResult() {
+        val asaFallbackAuthorizationResult =
+            V2ListResultsResponse.AsaFallbackAuthorizationResult.builder()
+                .token("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                .addAction(
+                    V2ListResultsResponse.AsaFallbackAuthorizationResult.Action
+                        .DeclineActionAuthorization
+                        .builder()
+                        .code(
+                            V2ListResultsResponse.AsaFallbackAuthorizationResult.Action
+                                .DeclineActionAuthorization
+                                .DetailedResult
+                                .APPROVED
+                        )
+                        .type(
+                            V2ListResultsResponse.AsaFallbackAuthorizationResult.Action
+                                .DeclineActionAuthorization
+                                .Type
+                                .DECLINE
+                        )
+                        .build()
+                )
+                .authRuleToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                .evaluationTime(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                .eventStream(
+                    V2ListResultsResponse.AsaFallbackAuthorizationResult.EventStream
+                        .ASA_FALLBACK_AUTHORIZATION
+                )
+                .eventToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                .mode(V2ListResultsResponse.AsaFallbackAuthorizationResult.AuthRuleState.ACTIVE)
+                .ruleVersion(0L)
+                .transactionToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                .build()
+
+        val v2ListResultsResponse =
+            V2ListResultsResponse.ofAsaFallbackAuthorizationResult(asaFallbackAuthorizationResult)
+
+        assertThat(v2ListResultsResponse.authorizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult())
+            .contains(asaFallbackAuthorizationResult)
+        assertThat(v2ListResultsResponse.authentication3dsResult()).isEmpty
+        assertThat(v2ListResultsResponse.tokenizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.achResult()).isEmpty
+        assertThat(v2ListResultsResponse.cardTransactionUpdateResult()).isEmpty
+        assertThat(v2ListResultsResponse.achPaymentUpdateResult()).isEmpty
+    }
+
+    @Test
+    fun ofAsaFallbackAuthorizationResultRoundtrip() {
+        val jsonMapper = jsonMapper()
+        val v2ListResultsResponse =
+            V2ListResultsResponse.ofAsaFallbackAuthorizationResult(
+                V2ListResultsResponse.AsaFallbackAuthorizationResult.builder()
+                    .token("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .addAction(
+                        V2ListResultsResponse.AsaFallbackAuthorizationResult.Action
+                            .DeclineActionAuthorization
+                            .builder()
+                            .code(
+                                V2ListResultsResponse.AsaFallbackAuthorizationResult.Action
+                                    .DeclineActionAuthorization
+                                    .DetailedResult
+                                    .APPROVED
+                            )
+                            .type(
+                                V2ListResultsResponse.AsaFallbackAuthorizationResult.Action
+                                    .DeclineActionAuthorization
+                                    .Type
+                                    .DECLINE
+                            )
+                            .build()
+                    )
+                    .authRuleToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .evaluationTime(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                    .eventStream(
+                        V2ListResultsResponse.AsaFallbackAuthorizationResult.EventStream
+                            .ASA_FALLBACK_AUTHORIZATION
+                    )
+                    .eventToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .mode(V2ListResultsResponse.AsaFallbackAuthorizationResult.AuthRuleState.ACTIVE)
+                    .ruleVersion(0L)
+                    .transactionToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .build()
+            )
+
+        val roundtrippedV2ListResultsResponse =
+            jsonMapper.readValue(
+                jsonMapper.writeValueAsString(v2ListResultsResponse),
+                jacksonTypeRef<V2ListResultsResponse>(),
+            )
+
+        assertThat(roundtrippedV2ListResultsResponse).isEqualTo(v2ListResultsResponse)
+    }
+
+    @Test
     fun ofAuthentication3dsResult() {
         val authentication3dsResult =
             V2ListResultsResponse.Authentication3dsResult.builder()
@@ -134,6 +230,7 @@ internal class V2ListResultsResponseTest {
             V2ListResultsResponse.ofAuthentication3dsResult(authentication3dsResult)
 
         assertThat(v2ListResultsResponse.authorizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult()).isEmpty
         assertThat(v2ListResultsResponse.authentication3dsResult())
             .contains(authentication3dsResult)
         assertThat(v2ListResultsResponse.tokenizationResult()).isEmpty
@@ -216,6 +313,7 @@ internal class V2ListResultsResponseTest {
         val v2ListResultsResponse = V2ListResultsResponse.ofTokenizationResult(tokenizationResult)
 
         assertThat(v2ListResultsResponse.authorizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult()).isEmpty
         assertThat(v2ListResultsResponse.authentication3dsResult()).isEmpty
         assertThat(v2ListResultsResponse.tokenizationResult()).contains(tokenizationResult)
         assertThat(v2ListResultsResponse.achResult()).isEmpty
@@ -290,6 +388,7 @@ internal class V2ListResultsResponseTest {
         val v2ListResultsResponse = V2ListResultsResponse.ofAchResult(achResult)
 
         assertThat(v2ListResultsResponse.authorizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult()).isEmpty
         assertThat(v2ListResultsResponse.authentication3dsResult()).isEmpty
         assertThat(v2ListResultsResponse.tokenizationResult()).isEmpty
         assertThat(v2ListResultsResponse.achResult()).contains(achResult)
@@ -363,6 +462,7 @@ internal class V2ListResultsResponseTest {
             V2ListResultsResponse.ofCardTransactionUpdateResult(cardTransactionUpdateResult)
 
         assertThat(v2ListResultsResponse.authorizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult()).isEmpty
         assertThat(v2ListResultsResponse.authentication3dsResult()).isEmpty
         assertThat(v2ListResultsResponse.tokenizationResult()).isEmpty
         assertThat(v2ListResultsResponse.achResult()).isEmpty
@@ -442,6 +542,7 @@ internal class V2ListResultsResponseTest {
             V2ListResultsResponse.ofAchPaymentUpdateResult(achPaymentUpdateResult)
 
         assertThat(v2ListResultsResponse.authorizationResult()).isEmpty
+        assertThat(v2ListResultsResponse.asaFallbackAuthorizationResult()).isEmpty
         assertThat(v2ListResultsResponse.authentication3dsResult()).isEmpty
         assertThat(v2ListResultsResponse.tokenizationResult()).isEmpty
         assertThat(v2ListResultsResponse.achResult()).isEmpty

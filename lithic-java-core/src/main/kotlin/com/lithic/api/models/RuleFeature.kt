@@ -36,7 +36,7 @@ import kotlin.jvm.optionals.getOrNull
  * function signature. The `type` field determines which data the feature provides to the rule at
  * evaluation time.
  * - `AUTHORIZATION`: The authorization request being evaluated. Only available for AUTHORIZATION
- *   event stream rules.
+ *   and ASA_FALLBACK_AUTHORIZATION event stream rules.
  * - `AUTHENTICATION`: The 3DS authentication request being evaluated. Only available for
  *   THREE_DS_AUTHENTICATION event stream rules.
  * - `TOKENIZATION`: The tokenization request being evaluated. Only available for TOKENIZATION event
@@ -50,25 +50,29 @@ import kotlin.jvm.optionals.getOrNull
  * - `EXTERNAL_BANK_ACCOUNT`: The external bank account tied to the ACH payment being evaluated.
  *   Only available for ACH_PAYMENT_UPDATE event stream rules.
  * - `CARD`: The card associated with the event. Available for AUTHORIZATION,
- *   THREE_DS_AUTHENTICATION, and CARD_TRANSACTION_UPDATE event stream rules.
+ *   ASA_FALLBACK_AUTHORIZATION, THREE_DS_AUTHENTICATION, and CARD_TRANSACTION_UPDATE event stream
+ *   rules.
  * - `ACCOUNT_HOLDER`: The account holder associated with the event. Available for AUTHORIZATION,
- *   THREE_DS_AUTHENTICATION, CARD_TRANSACTION_UPDATE, and ACH_PAYMENT_UPDATE event stream rules.
+ *   ASA_FALLBACK_AUTHORIZATION, THREE_DS_AUTHENTICATION, CARD_TRANSACTION_UPDATE, and
+ *   ACH_PAYMENT_UPDATE event stream rules.
  * - `IP_METADATA`: IP address metadata for the request. Available for THREE_DS_AUTHENTICATION event
  *   stream rules.
- * - `SPEND_VELOCITY`: Spend velocity data for the card or account. Requires `scope`, `period`, and
- *   optionally `filters` to configure the velocity calculation. Available for AUTHORIZATION and
- *   CARD_TRANSACTION_UPDATE event stream rules.
+ * - `SPEND_VELOCITY`: Spend velocity data for the card, account, or program. `PROGRAM` is supported
+ *   on ASA_FALLBACK_AUTHORIZATION rules, where its period is limited to one day. Requires `scope`,
+ *   `period`, and optionally `filters` to configure the velocity calculation. Available for
+ *   AUTHORIZATION, ASA_FALLBACK_AUTHORIZATION, and CARD_TRANSACTION_UPDATE event stream rules.
  * - `PAYMENT_VELOCITY`: ACH payment velocity data, aggregated over the given scope. Requires
  *   `scope`, `period`, and optionally `filters` to configure the velocity calculation. Available
  *   for ACH_PAYMENT_UPDATE event stream rules.
  * - `CONSECUTIVE_DECLINES`: The number of consecutive declined transactions since the last approval
- *   for the card or account. Requires `scope`. Available for AUTHORIZATION and
- *   CARD_TRANSACTION_UPDATE event stream rules.
+ *   for the card or account. Requires `scope`. Available for AUTHORIZATION,
+ *   ASA_FALLBACK_AUTHORIZATION, and CARD_TRANSACTION_UPDATE event stream rules.
  * - `ACH_PAYMENT_HISTORY`: Windowed settled-amount statistics derived from the financial account's
  *   ACH payment history. Requires `scope`. Available for ACH_PAYMENT_UPDATE event stream rules.
  * - `TRANSACTION_HISTORY_SIGNALS`: Behavioral feature state derived from the entity's transaction
  *   history. Requires `scope` to specify whether to load card, account, or business account
- *   history. Available for AUTHORIZATION and CARD_TRANSACTION_UPDATE event stream rules.
+ *   history. Available for AUTHORIZATION, ASA_FALLBACK_AUTHORIZATION, and CARD_TRANSACTION_UPDATE
+ *   event stream rules.
  */
 @JsonDeserialize(using = RuleFeature.Deserializer::class)
 @JsonSerialize(using = RuleFeature.Serializer::class)
@@ -4022,6 +4026,9 @@ private constructor(
         /**
          * The scope the velocity is calculated for
          *
+         * `PROGRAM` counts every transaction in the program. Velocity limit rules accept it only on
+         * the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most one day.
+         *
          * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
@@ -4180,7 +4187,13 @@ private constructor(
             fun period(fixedWindowYear: VelocityLimitPeriod.FixedWindowYear) =
                 period(VelocityLimitPeriod.ofFixedWindowYear(fixedWindowYear))
 
-            /** The scope the velocity is calculated for */
+            /**
+             * The scope the velocity is calculated for
+             *
+             * `PROGRAM` counts every transaction in the program. Velocity limit rules accept it
+             * only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most one
+             * day.
+             */
             fun scope(scope: VelocityScope) = scope(JsonField.of(scope))
 
             /**
@@ -4316,7 +4329,12 @@ private constructor(
                 (filters.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (name.asKnown().isPresent) 1 else 0)
 
-        /** The scope the velocity is calculated for */
+        /**
+         * The scope the velocity is calculated for
+         *
+         * `PROGRAM` counts every transaction in the program. Velocity limit rules accept it only on
+         * the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most one day.
+         */
         class VelocityScope @JsonCreator private constructor(private val value: JsonField<String>) :
             Enum {
 
@@ -4336,6 +4354,8 @@ private constructor(
 
                 @JvmField val ACCOUNT = of("ACCOUNT")
 
+                @JvmField val PROGRAM = of("PROGRAM")
+
                 @JvmStatic fun of(value: String) = VelocityScope(JsonField.of(value))
             }
 
@@ -4343,6 +4363,7 @@ private constructor(
             enum class Known {
                 CARD,
                 ACCOUNT,
+                PROGRAM,
             }
 
             /**
@@ -4357,6 +4378,7 @@ private constructor(
             enum class Value {
                 CARD,
                 ACCOUNT,
+                PROGRAM,
                 /**
                  * An enum member indicating that [VelocityScope] was instantiated with an unknown
                  * value.
@@ -4375,6 +4397,7 @@ private constructor(
                 when (this) {
                     CARD -> Value.CARD
                     ACCOUNT -> Value.ACCOUNT
+                    PROGRAM -> Value.PROGRAM
                     else -> Value._UNKNOWN
                 }
 
@@ -4391,6 +4414,7 @@ private constructor(
                 when (this) {
                     CARD -> Known.CARD
                     ACCOUNT -> Known.ACCOUNT
+                    PROGRAM -> Known.PROGRAM
                     else -> throw LithicInvalidDataException("Unknown VelocityScope: $value")
                 }
 

@@ -500,9 +500,19 @@ internal class RuleFeatureTest {
                     VelocityLimitFilters.builder()
                         .addExcludeCountry("USD")
                         .addExcludeMcc("5542")
+                        .excludeTags(
+                            VelocityLimitFilters.ExcludeTags.builder()
+                                .putAdditionalProperty("foo", JsonValue.from("string"))
+                                .build()
+                        )
                         .addIncludeCountry("USD")
                         .addIncludeMcc("5542")
                         .addIncludePanEntryMode(VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY)
+                        .includeTags(
+                            VelocityLimitFilters.IncludeTags.builder()
+                                .putAdditionalProperty("foo", JsonValue.from("string"))
+                                .build()
+                        )
                         .build()
                 )
                 .name("name")
@@ -545,10 +555,20 @@ internal class RuleFeatureTest {
                         VelocityLimitFilters.builder()
                             .addExcludeCountry("USD")
                             .addExcludeMcc("5542")
+                            .excludeTags(
+                                VelocityLimitFilters.ExcludeTags.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .addIncludeCountry("USD")
                             .addIncludeMcc("5542")
                             .addIncludePanEntryMode(
                                 VelocityLimitFilters.IncludePanEntryMode.AUTO_ENTRY
+                            )
+                            .includeTags(
+                                VelocityLimitFilters.IncludeTags.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
                             )
                             .build()
                     )
