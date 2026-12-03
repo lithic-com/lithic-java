@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.138.0](https://github.com/lithic-com/lithic-java/compare/v0.137.0...v0.138.0) (2026-12-03)
+
+
+### Features
+
+* **api:** add AMEX to dispute network enum ([1734022](https://github.com/lithic-com/lithic-java/commit/1734022875044982513046c2168628d7bcfd1291))
+* **api:** add decision_made_by and new rule result values to card transaction events ([c2cfb54](https://github.com/lithic-com/lithic-java/commit/c2cfb543e20e26ec941fa2f0ce07bdf24ebf0b97))
+* **api:** add FINAL_CHARGEBACK type to settlement detail records for American Express ([d40a27e](https://github.com/lithic-com/lithic-java/commit/d40a27eb812d449bb8457ee9374e85d33bbe5494))
+* **api:** add MONEYPASS and NYCE values to transaction and authorization network enums ([d01c58a](https://github.com/lithic-com/lithic-java/commit/d01c58a5907ae03a1e3fe53c5b58d3230cb3bfea))
+* **api:** Document UTC end-of-month card expiry cutoff ([f82393d](https://github.com/lithic-com/lithic-java/commit/f82393d53adc6891b849a35c8749ab2c6853fb28))
+* **api:** Drop the Fraud Command requirement from IS_DOMESTIC in the hold adjustment guide ([#1543](https://github.com/lithic-com/lithic-java/issues/1543)) ([647209d](https://github.com/lithic-com/lithic-java/commit/647209d54d1c778e9dd78b048bdb89c411375db5))
+* **api:** Fix statement amount_due.amount description ([a3e7f0d](https://github.com/lithic-com/lithic-java/commit/a3e7f0dffb2b423d3a8cbc0bc918cad9d6e5447b))
+* **api:** support Idempotency-Key header on requests and accept non-UUID keys up to 255 chars ([9527a6d](https://github.com/lithic-com/lithic-java/commit/9527a6d66402dfbfee9b2618c35298c362114e45))
+
+
+### Bug Fixes
+
+* **api:** limit memo to 512 characters on hold and external payment requests ([b63a36a](https://github.com/lithic-com/lithic-java/commit/b63a36a77f795240fff199f3f4b330770f276149))
+* **api:** remove ATM_DEPOSIT_MISSING from claim reason enum in claim webhook events ([93fd262](https://github.com/lithic-com/lithic-java/commit/93fd26297beaa149cebba041b1b7b9a435d84f38))
+
+
+### Documentation
+
+* **api:** clarify auth rule draft version state and error cover dry run of typescript rules ([2e21d2e](https://github.com/lithic-com/lithic-java/commit/2e21d2e706727fc78e4b2414181e6d21a0a70792))
+* **api:** clarify when dispute claims can be submitted in outstanding_requirements description ([8df7d91](https://github.com/lithic-com/lithic-java/commit/8df7d914feebcc2c573e1143113c851e03efaf11))
+
 ## [0.137.0](https://github.com/lithic-com/lithic-java/compare/v0.136.0...v0.137.0) (2026-11-09)
 
 
