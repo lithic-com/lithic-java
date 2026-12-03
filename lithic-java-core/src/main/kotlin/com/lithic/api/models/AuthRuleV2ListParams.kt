@@ -19,6 +19,7 @@ class AuthRuleV2ListParams
 private constructor(
     private val accountToken: String?,
     private val businessAccountToken: String?,
+    private val cardTags: CardTags?,
     private val cardToken: String?,
     private val endingBefore: String?,
     private val eventStream: EventStream?,
@@ -35,6 +36,14 @@ private constructor(
 
     /** Only return Auth Rules that are bound to the provided business account token. */
     fun businessAccountToken(): Optional<String> = Optional.ofNullable(businessAccountToken)
+
+    /**
+     * Only return Auth Rules that would apply to a card carrying all of these tags, e.g.
+     * `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any of the tags and
+     * leaves out rules that exclude one of them. Each key may be given once, with up to 10 keys.
+     * Cannot be combined with `card_token`, `account_token` or `business_account_token`.
+     */
+    fun cardTags(): Optional<CardTags> = Optional.ofNullable(cardTags)
 
     /** Only return Auth Rules that are bound to the provided card token. */
     fun cardToken(): Optional<String> = Optional.ofNullable(cardToken)
@@ -93,6 +102,7 @@ private constructor(
 
         private var accountToken: String? = null
         private var businessAccountToken: String? = null
+        private var cardTags: CardTags? = null
         private var cardToken: String? = null
         private var endingBefore: String? = null
         private var eventStream: EventStream? = null
@@ -107,6 +117,7 @@ private constructor(
         internal fun from(authRuleV2ListParams: AuthRuleV2ListParams) = apply {
             accountToken = authRuleV2ListParams.accountToken
             businessAccountToken = authRuleV2ListParams.businessAccountToken
+            cardTags = authRuleV2ListParams.cardTags
             cardToken = authRuleV2ListParams.cardToken
             endingBefore = authRuleV2ListParams.endingBefore
             eventStream = authRuleV2ListParams.eventStream
@@ -135,6 +146,17 @@ private constructor(
          */
         fun businessAccountToken(businessAccountToken: Optional<String>) =
             businessAccountToken(businessAccountToken.getOrNull())
+
+        /**
+         * Only return Auth Rules that would apply to a card carrying all of these tags, e.g.
+         * `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any of the tags
+         * and leaves out rules that exclude one of them. Each key may be given once, with up to 10
+         * keys. Cannot be combined with `card_token`, `account_token` or `business_account_token`.
+         */
+        fun cardTags(cardTags: CardTags?) = apply { this.cardTags = cardTags }
+
+        /** Alias for calling [Builder.cardTags] with `cardTags.orElse(null)`. */
+        fun cardTags(cardTags: Optional<CardTags>) = cardTags(cardTags.getOrNull())
 
         /** Only return Auth Rules that are bound to the provided card token. */
         fun cardToken(cardToken: String?) = apply { this.cardToken = cardToken }
@@ -320,6 +342,7 @@ private constructor(
             AuthRuleV2ListParams(
                 accountToken,
                 businessAccountToken,
+                cardTags,
                 cardToken,
                 endingBefore,
                 eventStream,
@@ -339,6 +362,13 @@ private constructor(
             .apply {
                 accountToken?.let { put("account_token", it) }
                 businessAccountToken?.let { put("business_account_token", it) }
+                cardTags?.let {
+                    it._additionalProperties().keys().forEach { key ->
+                        it._additionalProperties().values(key).forEach { value ->
+                            put("card_tags[$key]", value)
+                        }
+                    }
+                }
                 cardToken?.let { put("card_token", it) }
                 endingBefore?.let { put("ending_before", it) }
                 eventStream?.let { put("event_stream", it.toString()) }
@@ -349,6 +379,107 @@ private constructor(
                 putAll(additionalQueryParams)
             }
             .build()
+
+    /**
+     * Only return Auth Rules that would apply to a card carrying all of these tags, e.g.
+     * `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any of the tags and
+     * leaves out rules that exclude one of them. Each key may be given once, with up to 10 keys.
+     * Cannot be combined with `card_token`, `account_token` or `business_account_token`.
+     */
+    class CardTags private constructor(private val additionalProperties: QueryParams) {
+
+        /** Query params to send with the request. */
+        fun _additionalProperties(): QueryParams = additionalProperties
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /** Returns a mutable builder for constructing an instance of [CardTags]. */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [CardTags]. */
+        class Builder internal constructor() {
+
+            private var additionalProperties: QueryParams.Builder = QueryParams.builder()
+
+            @JvmSynthetic
+            internal fun from(cardTags: CardTags) = apply {
+                additionalProperties = cardTags.additionalProperties.toBuilder()
+            }
+
+            fun additionalProperties(additionalProperties: QueryParams) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, Iterable<String>>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: String) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAdditionalProperties(key: String, values: Iterable<String>) = apply {
+                additionalProperties.put(key, values)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: QueryParams) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, Iterable<String>>) =
+                apply {
+                    this.additionalProperties.putAll(additionalProperties)
+                }
+
+            fun replaceAdditionalProperties(key: String, value: String) = apply {
+                additionalProperties.replace(key, value)
+            }
+
+            fun replaceAdditionalProperties(key: String, values: Iterable<String>) = apply {
+                additionalProperties.replace(key, values)
+            }
+
+            fun replaceAllAdditionalProperties(additionalProperties: QueryParams) = apply {
+                this.additionalProperties.replaceAll(additionalProperties)
+            }
+
+            fun replaceAllAdditionalProperties(
+                additionalProperties: Map<String, Iterable<String>>
+            ) = apply { this.additionalProperties.replaceAll(additionalProperties) }
+
+            fun removeAdditionalProperties(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                additionalProperties.removeAll(keys)
+            }
+
+            /**
+             * Returns an immutable instance of [CardTags].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             */
+            fun build(): CardTags = CardTags(additionalProperties.build())
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is CardTags && additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() = "CardTags{additionalProperties=$additionalProperties}"
+    }
 
     /**
      * Only return Auth Rules that are bound to the provided scope. When no token is provided,
@@ -514,6 +645,7 @@ private constructor(
         return other is AuthRuleV2ListParams &&
             accountToken == other.accountToken &&
             businessAccountToken == other.businessAccountToken &&
+            cardTags == other.cardTags &&
             cardToken == other.cardToken &&
             endingBefore == other.endingBefore &&
             eventStream == other.eventStream &&
@@ -529,6 +661,7 @@ private constructor(
         Objects.hash(
             accountToken,
             businessAccountToken,
+            cardTags,
             cardToken,
             endingBefore,
             eventStream,
@@ -541,5 +674,5 @@ private constructor(
         )
 
     override fun toString() =
-        "AuthRuleV2ListParams{accountToken=$accountToken, businessAccountToken=$businessAccountToken, cardToken=$cardToken, endingBefore=$endingBefore, eventStream=$eventStream, eventStreams=$eventStreams, pageSize=$pageSize, scope=$scope, startingAfter=$startingAfter, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "AuthRuleV2ListParams{accountToken=$accountToken, businessAccountToken=$businessAccountToken, cardTags=$cardTags, cardToken=$cardToken, endingBefore=$endingBefore, eventStream=$eventStream, eventStreams=$eventStreams, pageSize=$pageSize, scope=$scope, startingAfter=$startingAfter, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }
