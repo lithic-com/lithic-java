@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.139.0](https://github.com/lithic-com/lithic-java/compare/v0.138.0...v0.139.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add card_tags filter to list auth rules endpoint ([53e7110](https://github.com/lithic-com/lithic-java/commit/53e7110765bba81555f3bbde5a41ee514babaa98))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([7e56768](https://github.com/lithic-com/lithic-java/commit/7e5676892a87eefed4618d149e1c365954ef7b00))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([6468cdd](https://github.com/lithic-com/lithic-java/commit/6468cdd9dd0d0b3b0dd849b7e5399f272d0a63f6))
+
 ## [0.138.0](https://github.com/lithic-com/lithic-java/compare/v0.137.0...v0.138.0) (2026-12-03)
 
 
