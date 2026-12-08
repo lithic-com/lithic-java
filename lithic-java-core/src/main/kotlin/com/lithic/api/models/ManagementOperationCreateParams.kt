@@ -1484,6 +1484,8 @@ private constructor(
 
             @JvmField val FEE = of("FEE")
 
+            @JvmField val EXTERNAL_INTEREST_EARNED = of("EXTERNAL_INTEREST_EARNED")
+
             @JvmStatic
             fun of(value: String) = CreateManagementOperationEventType(JsonField.of(value))
         }
@@ -1503,6 +1505,7 @@ private constructor(
             QUARTERLY,
             MONTHLY,
             FEE,
+            EXTERNAL_INTEREST_EARNED,
         }
 
         /**
@@ -1530,6 +1533,7 @@ private constructor(
             QUARTERLY,
             MONTHLY,
             FEE,
+            EXTERNAL_INTEREST_EARNED,
             /**
              * An enum member indicating that [CreateManagementOperationEventType] was instantiated
              * with an unknown value.
@@ -1559,6 +1563,7 @@ private constructor(
                 QUARTERLY -> Value.QUARTERLY
                 MONTHLY -> Value.MONTHLY
                 FEE -> Value.FEE
+                EXTERNAL_INTEREST_EARNED -> Value.EXTERNAL_INTEREST_EARNED
                 else -> Value._UNKNOWN
             }
 
@@ -1586,6 +1591,7 @@ private constructor(
                 QUARTERLY -> Known.QUARTERLY
                 MONTHLY -> Known.MONTHLY
                 FEE -> Known.FEE
+                EXTERNAL_INTEREST_EARNED -> Known.EXTERNAL_INTEREST_EARNED
                 else ->
                     throw LithicInvalidDataException(
                         "Unknown CreateManagementOperationEventType: $value"
