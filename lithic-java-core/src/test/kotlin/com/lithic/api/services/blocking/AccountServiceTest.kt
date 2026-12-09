@@ -46,16 +46,6 @@ internal class AccountServiceTest {
                     .monthlySpendLimit(0L)
                     .state(AccountUpdateParams.State.ACTIVE)
                     .substatus(AccountUpdateParams.Substatus.FRAUD_IDENTIFIED)
-                    .verificationAddress(
-                        AccountUpdateParams.VerificationAddress.builder()
-                            .address1("address1")
-                            .address2("address2")
-                            .city("city")
-                            .country("country")
-                            .postalCode("postal_code")
-                            .state("state")
-                            .build()
-                    )
                     .build()
             )
 

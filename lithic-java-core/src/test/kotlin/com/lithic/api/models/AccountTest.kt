@@ -37,16 +37,6 @@ internal class AccountTest {
                 .cardholderCurrency("USD")
                 .comment("comment")
                 .substatus(Account.Substatus.FRAUD_IDENTIFIED)
-                .verificationAddress(
-                    Account.VerificationAddress.builder()
-                        .address1("124 Old Forest Way")
-                        .city("Seattle")
-                        .country("USA")
-                        .postalCode("98109")
-                        .state("WA")
-                        .address2("Apt 21")
-                        .build()
-                )
                 .build()
 
         assertThat(account.token()).isEqualTo("b68b7424-aa69-4cbc-a946-30d90181b621")
@@ -69,17 +59,6 @@ internal class AccountTest {
         assertThat(account.cardholderCurrency()).contains("USD")
         assertThat(account.comment()).contains("comment")
         assertThat(account.substatus()).contains(Account.Substatus.FRAUD_IDENTIFIED)
-        assertThat(account.verificationAddress())
-            .contains(
-                Account.VerificationAddress.builder()
-                    .address1("124 Old Forest Way")
-                    .city("Seattle")
-                    .country("USA")
-                    .postalCode("98109")
-                    .state("WA")
-                    .address2("Apt 21")
-                    .build()
-            )
     }
 
     @Test
@@ -109,16 +88,6 @@ internal class AccountTest {
                 .cardholderCurrency("USD")
                 .comment("comment")
                 .substatus(Account.Substatus.FRAUD_IDENTIFIED)
-                .verificationAddress(
-                    Account.VerificationAddress.builder()
-                        .address1("124 Old Forest Way")
-                        .city("Seattle")
-                        .country("USA")
-                        .postalCode("98109")
-                        .state("WA")
-                        .address2("Apt 21")
-                        .build()
-                )
                 .build()
 
         val roundtrippedAccount =

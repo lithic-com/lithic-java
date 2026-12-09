@@ -33,7 +33,6 @@ private constructor(
     private val cardholderCurrency: JsonField<String>,
     private val comment: JsonField<String>,
     private val substatus: JsonField<Substatus>,
-    private val verificationAddress: JsonField<VerificationAddress>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -60,9 +59,6 @@ private constructor(
         @JsonProperty("substatus")
         @ExcludeMissing
         substatus: JsonField<Substatus> = JsonMissing.of(),
-        @JsonProperty("verification_address")
-        @ExcludeMissing
-        verificationAddress: JsonField<VerificationAddress> = JsonMissing.of(),
     ) : this(
         token,
         created,
@@ -73,7 +69,6 @@ private constructor(
         cardholderCurrency,
         comment,
         substatus,
-        verificationAddress,
         mutableMapOf(),
     )
 
@@ -188,14 +183,6 @@ private constructor(
     fun substatus(): Optional<Substatus> = substatus.getOptional("substatus")
 
     /**
-     * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
-     */
-    @Deprecated("deprecated")
-    fun verificationAddress(): Optional<VerificationAddress> =
-        verificationAddress.getOptional("verification_address")
-
-    /**
      * Returns the raw JSON value of [token].
      *
      * Unlike [token], this method doesn't throw if the JSON field has an unexpected type.
@@ -268,17 +255,6 @@ private constructor(
      */
     @JsonProperty("substatus") @ExcludeMissing fun _substatus(): JsonField<Substatus> = substatus
 
-    /**
-     * Returns the raw JSON value of [verificationAddress].
-     *
-     * Unlike [verificationAddress], this method doesn't throw if the JSON field has an unexpected
-     * type.
-     */
-    @Deprecated("deprecated")
-    @JsonProperty("verification_address")
-    @ExcludeMissing
-    fun _verificationAddress(): JsonField<VerificationAddress> = verificationAddress
-
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
         additionalProperties.put(key, value)
@@ -319,7 +295,6 @@ private constructor(
         private var cardholderCurrency: JsonField<String> = JsonMissing.of()
         private var comment: JsonField<String> = JsonMissing.of()
         private var substatus: JsonField<Substatus> = JsonMissing.of()
-        private var verificationAddress: JsonField<VerificationAddress> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -333,7 +308,6 @@ private constructor(
             cardholderCurrency = account.cardholderCurrency
             comment = account.comment
             substatus = account.substatus
-            verificationAddress = account.verificationAddress
             additionalProperties = account.additionalProperties.toMutableMap()
         }
 
@@ -519,22 +493,6 @@ private constructor(
          */
         fun substatus(substatus: JsonField<Substatus>) = apply { this.substatus = substatus }
 
-        @Deprecated("deprecated")
-        fun verificationAddress(verificationAddress: VerificationAddress) =
-            verificationAddress(JsonField.of(verificationAddress))
-
-        /**
-         * Sets [Builder.verificationAddress] to an arbitrary JSON value.
-         *
-         * You should usually call [Builder.verificationAddress] with a well-typed
-         * [VerificationAddress] value instead. This method is primarily for setting the field to an
-         * undocumented or not yet supported value.
-         */
-        @Deprecated("deprecated")
-        fun verificationAddress(verificationAddress: JsonField<VerificationAddress>) = apply {
-            this.verificationAddress = verificationAddress
-        }
-
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -580,7 +538,6 @@ private constructor(
                 cardholderCurrency,
                 comment,
                 substatus,
-                verificationAddress,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -609,7 +566,6 @@ private constructor(
         cardholderCurrency()
         comment()
         substatus().ifPresent { it.validate() }
-        verificationAddress().ifPresent { it.validate() }
         validated = true
     }
 
@@ -636,8 +592,7 @@ private constructor(
             (authRuleTokens.asKnown().getOrNull()?.size ?: 0) +
             (if (cardholderCurrency.asKnown().isPresent) 1 else 0) +
             (if (comment.asKnown().isPresent) 1 else 0) +
-            (substatus.asKnown().getOrNull()?.validity() ?: 0) +
-            (verificationAddress.asKnown().getOrNull()?.validity() ?: 0)
+            (substatus.asKnown().getOrNull()?.validity() ?: 0)
 
     /**
      * Spend limit information for the user containing the daily, monthly, and lifetime spend limit
@@ -1544,377 +1499,6 @@ private constructor(
         override fun toString() = value.toString()
     }
 
-    @Deprecated("deprecated")
-    class VerificationAddress
-    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
-    private constructor(
-        private val address1: JsonField<String>,
-        private val city: JsonField<String>,
-        private val country: JsonField<String>,
-        private val postalCode: JsonField<String>,
-        private val state: JsonField<String>,
-        private val address2: JsonField<String>,
-        private val additionalProperties: MutableMap<String, JsonValue>,
-    ) {
-
-        @JsonCreator
-        private constructor(
-            @JsonProperty("address1")
-            @ExcludeMissing
-            address1: JsonField<String> = JsonMissing.of(),
-            @JsonProperty("city") @ExcludeMissing city: JsonField<String> = JsonMissing.of(),
-            @JsonProperty("country") @ExcludeMissing country: JsonField<String> = JsonMissing.of(),
-            @JsonProperty("postal_code")
-            @ExcludeMissing
-            postalCode: JsonField<String> = JsonMissing.of(),
-            @JsonProperty("state") @ExcludeMissing state: JsonField<String> = JsonMissing.of(),
-            @JsonProperty("address2") @ExcludeMissing address2: JsonField<String> = JsonMissing.of(),
-        ) : this(address1, city, country, postalCode, state, address2, mutableMapOf())
-
-        /**
-         * Valid deliverable address (no PO boxes).
-         *
-         * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
-         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
-         */
-        fun address1(): String = address1.getRequired("address1")
-
-        /**
-         * City name.
-         *
-         * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
-         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
-         */
-        fun city(): String = city.getRequired("city")
-
-        /**
-         * Country name. Only USA is currently supported.
-         *
-         * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
-         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
-         */
-        fun country(): String = country.getRequired("country")
-
-        /**
-         * Valid postal code. Only USA postal codes (ZIP codes) are currently supported, entered as
-         * a five-digit postal code or nine-digit postal code (ZIP+4) using the format 12345-1234.
-         *
-         * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
-         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
-         */
-        fun postalCode(): String = postalCode.getRequired("postal_code")
-
-        /**
-         * Valid state code. Only USA state codes are currently supported, entered in uppercase ISO
-         * 3166-2 two-character format.
-         *
-         * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
-         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
-         */
-        fun state(): String = state.getRequired("state")
-
-        /**
-         * Unit or apartment number (if applicable).
-         *
-         * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
-         *   server responded with an unexpected value).
-         */
-        fun address2(): Optional<String> = address2.getOptional("address2")
-
-        /**
-         * Returns the raw JSON value of [address1].
-         *
-         * Unlike [address1], this method doesn't throw if the JSON field has an unexpected type.
-         */
-        @JsonProperty("address1") @ExcludeMissing fun _address1(): JsonField<String> = address1
-
-        /**
-         * Returns the raw JSON value of [city].
-         *
-         * Unlike [city], this method doesn't throw if the JSON field has an unexpected type.
-         */
-        @JsonProperty("city") @ExcludeMissing fun _city(): JsonField<String> = city
-
-        /**
-         * Returns the raw JSON value of [country].
-         *
-         * Unlike [country], this method doesn't throw if the JSON field has an unexpected type.
-         */
-        @JsonProperty("country") @ExcludeMissing fun _country(): JsonField<String> = country
-
-        /**
-         * Returns the raw JSON value of [postalCode].
-         *
-         * Unlike [postalCode], this method doesn't throw if the JSON field has an unexpected type.
-         */
-        @JsonProperty("postal_code")
-        @ExcludeMissing
-        fun _postalCode(): JsonField<String> = postalCode
-
-        /**
-         * Returns the raw JSON value of [state].
-         *
-         * Unlike [state], this method doesn't throw if the JSON field has an unexpected type.
-         */
-        @JsonProperty("state") @ExcludeMissing fun _state(): JsonField<String> = state
-
-        /**
-         * Returns the raw JSON value of [address2].
-         *
-         * Unlike [address2], this method doesn't throw if the JSON field has an unexpected type.
-         */
-        @JsonProperty("address2") @ExcludeMissing fun _address2(): JsonField<String> = address2
-
-        @JsonAnySetter
-        private fun putAdditionalProperty(key: String, value: JsonValue) {
-            additionalProperties.put(key, value)
-        }
-
-        @JsonAnyGetter
-        @ExcludeMissing
-        fun _additionalProperties(): Map<String, JsonValue> =
-            Collections.unmodifiableMap(additionalProperties)
-
-        fun toBuilder() = Builder().from(this)
-
-        companion object {
-
-            /**
-             * Returns a mutable builder for constructing an instance of [VerificationAddress].
-             *
-             * The following fields are required:
-             * ```java
-             * .address1()
-             * .city()
-             * .country()
-             * .postalCode()
-             * .state()
-             * ```
-             */
-            @JvmStatic fun builder() = Builder()
-        }
-
-        /** A builder for [VerificationAddress]. */
-        class Builder internal constructor() {
-
-            private var address1: JsonField<String>? = null
-            private var city: JsonField<String>? = null
-            private var country: JsonField<String>? = null
-            private var postalCode: JsonField<String>? = null
-            private var state: JsonField<String>? = null
-            private var address2: JsonField<String> = JsonMissing.of()
-            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
-
-            @JvmSynthetic
-            internal fun from(verificationAddress: VerificationAddress) = apply {
-                address1 = verificationAddress.address1
-                city = verificationAddress.city
-                country = verificationAddress.country
-                postalCode = verificationAddress.postalCode
-                state = verificationAddress.state
-                address2 = verificationAddress.address2
-                additionalProperties = verificationAddress.additionalProperties.toMutableMap()
-            }
-
-            /** Valid deliverable address (no PO boxes). */
-            fun address1(address1: String) = address1(JsonField.of(address1))
-
-            /**
-             * Sets [Builder.address1] to an arbitrary JSON value.
-             *
-             * You should usually call [Builder.address1] with a well-typed [String] value instead.
-             * This method is primarily for setting the field to an undocumented or not yet
-             * supported value.
-             */
-            fun address1(address1: JsonField<String>) = apply { this.address1 = address1 }
-
-            /** City name. */
-            fun city(city: String) = city(JsonField.of(city))
-
-            /**
-             * Sets [Builder.city] to an arbitrary JSON value.
-             *
-             * You should usually call [Builder.city] with a well-typed [String] value instead. This
-             * method is primarily for setting the field to an undocumented or not yet supported
-             * value.
-             */
-            fun city(city: JsonField<String>) = apply { this.city = city }
-
-            /** Country name. Only USA is currently supported. */
-            fun country(country: String) = country(JsonField.of(country))
-
-            /**
-             * Sets [Builder.country] to an arbitrary JSON value.
-             *
-             * You should usually call [Builder.country] with a well-typed [String] value instead.
-             * This method is primarily for setting the field to an undocumented or not yet
-             * supported value.
-             */
-            fun country(country: JsonField<String>) = apply { this.country = country }
-
-            /**
-             * Valid postal code. Only USA postal codes (ZIP codes) are currently supported, entered
-             * as a five-digit postal code or nine-digit postal code (ZIP+4) using the format
-             * 12345-1234.
-             */
-            fun postalCode(postalCode: String) = postalCode(JsonField.of(postalCode))
-
-            /**
-             * Sets [Builder.postalCode] to an arbitrary JSON value.
-             *
-             * You should usually call [Builder.postalCode] with a well-typed [String] value
-             * instead. This method is primarily for setting the field to an undocumented or not yet
-             * supported value.
-             */
-            fun postalCode(postalCode: JsonField<String>) = apply { this.postalCode = postalCode }
-
-            /**
-             * Valid state code. Only USA state codes are currently supported, entered in uppercase
-             * ISO 3166-2 two-character format.
-             */
-            fun state(state: String) = state(JsonField.of(state))
-
-            /**
-             * Sets [Builder.state] to an arbitrary JSON value.
-             *
-             * You should usually call [Builder.state] with a well-typed [String] value instead.
-             * This method is primarily for setting the field to an undocumented or not yet
-             * supported value.
-             */
-            fun state(state: JsonField<String>) = apply { this.state = state }
-
-            /** Unit or apartment number (if applicable). */
-            fun address2(address2: String) = address2(JsonField.of(address2))
-
-            /**
-             * Sets [Builder.address2] to an arbitrary JSON value.
-             *
-             * You should usually call [Builder.address2] with a well-typed [String] value instead.
-             * This method is primarily for setting the field to an undocumented or not yet
-             * supported value.
-             */
-            fun address2(address2: JsonField<String>) = apply { this.address2 = address2 }
-
-            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
-                this.additionalProperties.clear()
-                putAllAdditionalProperties(additionalProperties)
-            }
-
-            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
-                additionalProperties.put(key, value)
-            }
-
-            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
-                this.additionalProperties.putAll(additionalProperties)
-            }
-
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
-
-            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
-                keys.forEach(::removeAdditionalProperty)
-            }
-
-            /**
-             * Returns an immutable instance of [VerificationAddress].
-             *
-             * Further updates to this [Builder] will not mutate the returned instance.
-             *
-             * The following fields are required:
-             * ```java
-             * .address1()
-             * .city()
-             * .country()
-             * .postalCode()
-             * .state()
-             * ```
-             *
-             * @throws IllegalStateException if any required field is unset.
-             */
-            fun build(): VerificationAddress =
-                VerificationAddress(
-                    checkRequired("address1", address1),
-                    checkRequired("city", city),
-                    checkRequired("country", country),
-                    checkRequired("postalCode", postalCode),
-                    checkRequired("state", state),
-                    address2,
-                    additionalProperties.toMutableMap(),
-                )
-        }
-
-        private var validated: Boolean = false
-
-        /**
-         * Validates that the types of all values in this object match their expected types
-         * recursively.
-         *
-         * This method is _not_ forwards compatible with new types from the API for existing fields.
-         *
-         * @throws LithicInvalidDataException if any value type in this object doesn't match its
-         *   expected type.
-         */
-        fun validate(): VerificationAddress = apply {
-            if (validated) {
-                return@apply
-            }
-
-            address1()
-            city()
-            country()
-            postalCode()
-            state()
-            address2()
-            validated = true
-        }
-
-        fun isValid(): Boolean =
-            try {
-                validate()
-                true
-            } catch (e: LithicInvalidDataException) {
-                false
-            }
-
-        /**
-         * Returns a score indicating how many valid values are contained in this object
-         * recursively.
-         *
-         * Used for best match union deserialization.
-         */
-        @JvmSynthetic
-        internal fun validity(): Int =
-            (if (address1.asKnown().isPresent) 1 else 0) +
-                (if (city.asKnown().isPresent) 1 else 0) +
-                (if (country.asKnown().isPresent) 1 else 0) +
-                (if (postalCode.asKnown().isPresent) 1 else 0) +
-                (if (state.asKnown().isPresent) 1 else 0) +
-                (if (address2.asKnown().isPresent) 1 else 0)
-
-        override fun equals(other: Any?): Boolean {
-            if (this === other) {
-                return true
-            }
-
-            return other is VerificationAddress &&
-                address1 == other.address1 &&
-                city == other.city &&
-                country == other.country &&
-                postalCode == other.postalCode &&
-                state == other.state &&
-                address2 == other.address2 &&
-                additionalProperties == other.additionalProperties
-        }
-
-        private val hashCode: Int by lazy {
-            Objects.hash(address1, city, country, postalCode, state, address2, additionalProperties)
-        }
-
-        override fun hashCode(): Int = hashCode
-
-        override fun toString() =
-            "VerificationAddress{address1=$address1, city=$city, country=$country, postalCode=$postalCode, state=$state, address2=$address2, additionalProperties=$additionalProperties}"
-    }
-
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -1930,7 +1514,6 @@ private constructor(
             cardholderCurrency == other.cardholderCurrency &&
             comment == other.comment &&
             substatus == other.substatus &&
-            verificationAddress == other.verificationAddress &&
             additionalProperties == other.additionalProperties
     }
 
@@ -1945,7 +1528,6 @@ private constructor(
             cardholderCurrency,
             comment,
             substatus,
-            verificationAddress,
             additionalProperties,
         )
     }
@@ -1953,5 +1535,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Account{token=$token, created=$created, spendLimit=$spendLimit, state=$state, accountHolder=$accountHolder, authRuleTokens=$authRuleTokens, cardholderCurrency=$cardholderCurrency, comment=$comment, substatus=$substatus, verificationAddress=$verificationAddress, additionalProperties=$additionalProperties}"
+        "Account{token=$token, created=$created, spendLimit=$spendLimit, state=$state, accountHolder=$accountHolder, authRuleTokens=$authRuleTokens, cardholderCurrency=$cardholderCurrency, comment=$comment, substatus=$substatus, additionalProperties=$additionalProperties}"
 }
