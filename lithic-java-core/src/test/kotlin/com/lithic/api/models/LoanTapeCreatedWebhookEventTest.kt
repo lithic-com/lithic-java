@@ -63,6 +63,7 @@ internal class LoanTapeCreatedWebhookEventTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .date(LocalDate.parse("2019-12-27"))
                 .dayTotals(
                     StatementTotals.builder()
@@ -262,6 +263,7 @@ internal class LoanTapeCreatedWebhookEventTest {
         assertThat(loanTapeCreatedWebhookEvent.creditLimit()).isEqualTo(0L)
         assertThat(loanTapeCreatedWebhookEvent.creditProductToken())
             .isEqualTo("credit_product_token")
+        assertThat(loanTapeCreatedWebhookEvent.currency()).isEqualTo("currency")
         assertThat(loanTapeCreatedWebhookEvent.date()).isEqualTo(LocalDate.parse("2019-12-27"))
         assertThat(loanTapeCreatedWebhookEvent.dayTotals())
             .isEqualTo(
@@ -471,6 +473,7 @@ internal class LoanTapeCreatedWebhookEventTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .date(LocalDate.parse("2019-12-27"))
                 .dayTotals(
                     StatementTotals.builder()

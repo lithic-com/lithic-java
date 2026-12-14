@@ -7926,6 +7926,7 @@ internal class ParsedWebhookEventTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .date(LocalDate.parse("2019-12-27"))
                 .dayTotals(
                     StatementTotals.builder()
@@ -8224,6 +8225,7 @@ internal class ParsedWebhookEventTest {
                     .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditLimit(0L)
                     .creditProductToken("credit_product_token")
+                    .currency("currency")
                     .date(LocalDate.parse("2019-12-27"))
                     .dayTotals(
                         StatementTotals.builder()
@@ -8435,6 +8437,7 @@ internal class ParsedWebhookEventTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .date(LocalDate.parse("2019-12-27"))
                 .dayTotals(
                     StatementTotals.builder()
@@ -8733,6 +8736,7 @@ internal class ParsedWebhookEventTest {
                     .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditLimit(0L)
                     .creditProductToken("credit_product_token")
+                    .currency("currency")
                     .date(LocalDate.parse("2019-12-27"))
                     .dayTotals(
                         StatementTotals.builder()
@@ -10550,6 +10554,7 @@ internal class ParsedWebhookEventTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .daysInBillingCycle(0L)
                 .endingBalance(0L)
                 .financialAccountToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -10759,6 +10764,7 @@ internal class ParsedWebhookEventTest {
                     .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditLimit(0L)
                     .creditProductToken("credit_product_token")
+                    .currency("currency")
                     .daysInBillingCycle(0L)
                     .endingBalance(0L)
                     .financialAccountToken("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")

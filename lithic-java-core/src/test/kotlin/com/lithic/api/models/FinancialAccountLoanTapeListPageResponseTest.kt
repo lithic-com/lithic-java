@@ -87,6 +87,7 @@ internal class FinancialAccountLoanTapeListPageResponseTest {
                         .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .creditLimit(0L)
                         .creditProductToken("credit_product_token")
+                        .currency("currency")
                         .date(LocalDate.parse("2019-12-27"))
                         .dayTotals(
                             StatementTotals.builder()
@@ -311,6 +312,7 @@ internal class FinancialAccountLoanTapeListPageResponseTest {
                     .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditLimit(0L)
                     .creditProductToken("credit_product_token")
+                    .currency("currency")
                     .date(LocalDate.parse("2019-12-27"))
                     .dayTotals(
                         StatementTotals.builder()
@@ -539,6 +541,7 @@ internal class FinancialAccountLoanTapeListPageResponseTest {
                         .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .creditLimit(0L)
                         .creditProductToken("credit_product_token")
+                        .currency("currency")
                         .date(LocalDate.parse("2019-12-27"))
                         .dayTotals(
                             StatementTotals.builder()

@@ -30,6 +30,7 @@ private constructor(
     private val created: JsonField<OffsetDateTime>,
     private val creditLimit: JsonField<Long>,
     private val creditProductToken: JsonField<String>,
+    private val currency: JsonField<String>,
     private val date: JsonField<LocalDate>,
     private val dayTotals: JsonField<StatementTotals>,
     private val endingBalance: JsonField<Long>,
@@ -72,6 +73,7 @@ private constructor(
         @JsonProperty("credit_product_token")
         @ExcludeMissing
         creditProductToken: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("currency") @ExcludeMissing currency: JsonField<String> = JsonMissing.of(),
         @JsonProperty("date") @ExcludeMissing date: JsonField<LocalDate> = JsonMissing.of(),
         @JsonProperty("day_totals")
         @ExcludeMissing
@@ -128,6 +130,7 @@ private constructor(
         created,
         creditLimit,
         creditProductToken,
+        currency,
         date,
         dayTotals,
         endingBalance,
@@ -158,6 +161,7 @@ private constructor(
             .created(created)
             .creditLimit(creditLimit)
             .creditProductToken(creditProductToken)
+            .currency(currency)
             .date(date)
             .dayTotals(dayTotals)
             .endingBalance(endingBalance)
@@ -230,6 +234,14 @@ private constructor(
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
     fun creditProductToken(): String = creditProductToken.getRequired("credit_product_token")
+
+    /**
+     * 3-character alphabetic ISO 4217 code for the currency of the loan tape
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun currency(): String = currency.getRequired("currency")
 
     /**
      * Date of transactions that this loan tape covers
@@ -428,6 +440,13 @@ private constructor(
     fun _creditProductToken(): JsonField<String> = creditProductToken
 
     /**
+     * Returns the raw JSON value of [currency].
+     *
+     * Unlike [currency], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("currency") @ExcludeMissing fun _currency(): JsonField<String> = currency
+
+    /**
      * Returns the raw JSON value of [date].
      *
      * Unlike [date], this method doesn't throw if the JSON field has an unexpected type.
@@ -608,6 +627,7 @@ private constructor(
          * .created()
          * .creditLimit()
          * .creditProductToken()
+         * .currency()
          * .date()
          * .dayTotals()
          * .endingBalance()
@@ -639,6 +659,7 @@ private constructor(
         private var created: JsonField<OffsetDateTime>? = null
         private var creditLimit: JsonField<Long>? = null
         private var creditProductToken: JsonField<String>? = null
+        private var currency: JsonField<String>? = null
         private var date: JsonField<LocalDate>? = null
         private var dayTotals: JsonField<StatementTotals>? = null
         private var endingBalance: JsonField<Long>? = null
@@ -668,6 +689,7 @@ private constructor(
             created = loanTapeCreatedWebhookEvent.created
             creditLimit = loanTapeCreatedWebhookEvent.creditLimit
             creditProductToken = loanTapeCreatedWebhookEvent.creditProductToken
+            currency = loanTapeCreatedWebhookEvent.currency
             date = loanTapeCreatedWebhookEvent.date
             dayTotals = loanTapeCreatedWebhookEvent.dayTotals
             endingBalance = loanTapeCreatedWebhookEvent.endingBalance
@@ -780,6 +802,17 @@ private constructor(
         fun creditProductToken(creditProductToken: JsonField<String>) = apply {
             this.creditProductToken = creditProductToken
         }
+
+        /** 3-character alphabetic ISO 4217 code for the currency of the loan tape */
+        fun currency(currency: String) = currency(JsonField.of(currency))
+
+        /**
+         * Sets [Builder.currency] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.currency] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun currency(currency: JsonField<String>) = apply { this.currency = currency }
 
         /** Date of transactions that this loan tape covers */
         fun date(date: LocalDate) = date(JsonField.of(date))
@@ -1077,6 +1110,7 @@ private constructor(
          * .created()
          * .creditLimit()
          * .creditProductToken()
+         * .currency()
          * .date()
          * .dayTotals()
          * .endingBalance()
@@ -1106,6 +1140,7 @@ private constructor(
                 checkRequired("created", created),
                 checkRequired("creditLimit", creditLimit),
                 checkRequired("creditProductToken", creditProductToken),
+                checkRequired("currency", currency),
                 checkRequired("date", date),
                 checkRequired("dayTotals", dayTotals),
                 checkRequired("endingBalance", endingBalance),
@@ -1150,6 +1185,7 @@ private constructor(
         created()
         creditLimit()
         creditProductToken()
+        currency()
         date()
         dayTotals().validate()
         endingBalance()
@@ -1193,6 +1229,7 @@ private constructor(
             (if (created.asKnown().isPresent) 1 else 0) +
             (if (creditLimit.asKnown().isPresent) 1 else 0) +
             (if (creditProductToken.asKnown().isPresent) 1 else 0) +
+            (if (currency.asKnown().isPresent) 1 else 0) +
             (if (date.asKnown().isPresent) 1 else 0) +
             (dayTotals.asKnown().getOrNull()?.validity() ?: 0) +
             (if (endingBalance.asKnown().isPresent) 1 else 0) +
@@ -1356,6 +1393,7 @@ private constructor(
             created == other.created &&
             creditLimit == other.creditLimit &&
             creditProductToken == other.creditProductToken &&
+            currency == other.currency &&
             date == other.date &&
             dayTotals == other.dayTotals &&
             endingBalance == other.endingBalance &&
@@ -1386,6 +1424,7 @@ private constructor(
             created,
             creditLimit,
             creditProductToken,
+            currency,
             date,
             dayTotals,
             endingBalance,
@@ -1411,5 +1450,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "LoanTapeCreatedWebhookEvent{token=$token, accountStanding=$accountStanding, availableCredit=$availableCredit, balances=$balances, created=$created, creditLimit=$creditLimit, creditProductToken=$creditProductToken, date=$date, dayTotals=$dayTotals, endingBalance=$endingBalance, excessCredits=$excessCredits, financialAccountToken=$financialAccountToken, interestDetails=$interestDetails, minimumPaymentBalance=$minimumPaymentBalance, paymentAllocation=$paymentAllocation, paymentOnlyAllocation=$paymentOnlyAllocation, periodTotals=$periodTotals, previousStatementBalance=$previousStatementBalance, startingBalance=$startingBalance, updated=$updated, version=$version, ytdTotals=$ytdTotals, dayOfPeriod=$dayOfPeriod, tier=$tier, eventType=$eventType, additionalProperties=$additionalProperties}"
+        "LoanTapeCreatedWebhookEvent{token=$token, accountStanding=$accountStanding, availableCredit=$availableCredit, balances=$balances, created=$created, creditLimit=$creditLimit, creditProductToken=$creditProductToken, currency=$currency, date=$date, dayTotals=$dayTotals, endingBalance=$endingBalance, excessCredits=$excessCredits, financialAccountToken=$financialAccountToken, interestDetails=$interestDetails, minimumPaymentBalance=$minimumPaymentBalance, paymentAllocation=$paymentAllocation, paymentOnlyAllocation=$paymentOnlyAllocation, periodTotals=$periodTotals, previousStatementBalance=$previousStatementBalance, startingBalance=$startingBalance, updated=$updated, version=$version, ytdTotals=$ytdTotals, dayOfPeriod=$dayOfPeriod, tier=$tier, eventType=$eventType, additionalProperties=$additionalProperties}"
 }

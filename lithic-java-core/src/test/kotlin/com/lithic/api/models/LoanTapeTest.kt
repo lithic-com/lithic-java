@@ -63,6 +63,7 @@ internal class LoanTapeTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .date(LocalDate.parse("2019-12-27"))
                 .dayTotals(
                     StatementTotals.builder()
@@ -259,6 +260,7 @@ internal class LoanTapeTest {
         assertThat(loanTape.created()).isEqualTo(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(loanTape.creditLimit()).isEqualTo(0L)
         assertThat(loanTape.creditProductToken()).isEqualTo("credit_product_token")
+        assertThat(loanTape.currency()).isEqualTo("currency")
         assertThat(loanTape.date()).isEqualTo(LocalDate.parse("2019-12-27"))
         assertThat(loanTape.dayTotals())
             .isEqualTo(
@@ -465,6 +467,7 @@ internal class LoanTapeTest {
                 .created(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditLimit(0L)
                 .creditProductToken("credit_product_token")
+                .currency("currency")
                 .date(LocalDate.parse("2019-12-27"))
                 .dayTotals(
                     StatementTotals.builder()
