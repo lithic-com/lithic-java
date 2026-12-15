@@ -29,6 +29,12 @@ import com.lithic.api.errors.LithicInvalidDataException
  *   unless the issuer is paying the acquirer fee on behalf of the cardholder. Use an integer value.
  * * `CASH_AMOUNT`: The cash amount of the transaction in minor units (cents). This represents the
  *   amount of cash being withdrawn or advanced. Use an integer value.
+ * * `AMOUNT_CERTAINTY`: Whether the authorization amount is final or an estimate that the merchant
+ *   may revise when the transaction clears. Valid values are `FINAL`, `ESTIMATED`, `UNKNOWN`.
+ *   `FINAL` applies only where the network explicitly marks the amount as final. `UNKNOWN` means
+ *   the network did not indicate finality. When the authorization has no amount to assess, such as
+ *   a zero-amount account verification, the attribute has no value and matches no condition,
+ *   including `IS_NOT_ONE_OF`.
  * * `RISK_SCORE`: Network-provided score assessing risk level associated with a given
  *   authorization. Scores are on a range of 0-999, with 0 representing the lowest risk and 999
  *   representing the highest risk. For Visa transactions, where the raw score has a range of 0-99,
@@ -47,6 +53,11 @@ import com.lithic.api.errors.LithicInvalidDataException
  *   hours up and until the authorization. Use an integer value.
  * * `CARD_STATE`: The current state of the card. Valid values are `CLOSED`, `OPEN`, `PAUSED`,
  *   `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+ * * `CARD_TYPE`: The type of the card associated with the transaction. Valid values are
+ *   `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+ * * `CARD_PROGRAM_FAMILY`: The program family of the card associated with the transaction. Valid
+ *   values are `CONSUMER`, `COMMERCIAL`. For programs with no family configured, the family is
+ *   treated as `CONSUMER`.
  * * `PIN_ENTERED`: Indicates whether a PIN was entered during the transaction. Valid values are
  *   `TRUE`, `FALSE`.
  * * `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`, `OK`, `BLOCKED`.
@@ -134,6 +145,8 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
 
         @JvmField val CASH_AMOUNT = of("CASH_AMOUNT")
 
+        @JvmField val AMOUNT_CERTAINTY = of("AMOUNT_CERTAINTY")
+
         @JvmField val RISK_SCORE = of("RISK_SCORE")
 
         @JvmField val CARD_TRANSACTION_COUNT_15_M = of("CARD_TRANSACTION_COUNT_15M")
@@ -149,6 +162,10 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
         @JvmField val CARD_DECLINE_COUNT_24_H = of("CARD_DECLINE_COUNT_24H")
 
         @JvmField val CARD_STATE = of("CARD_STATE")
+
+        @JvmField val CARD_TYPE = of("CARD_TYPE")
+
+        @JvmField val CARD_PROGRAM_FAMILY = of("CARD_PROGRAM_FAMILY")
 
         @JvmField val PIN_ENTERED = of("PIN_ENTERED")
 
@@ -206,6 +223,7 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
         PAN_ENTRY_MODE,
         TRANSACTION_AMOUNT,
         CASH_AMOUNT,
+        AMOUNT_CERTAINTY,
         RISK_SCORE,
         CARD_TRANSACTION_COUNT_15_M,
         CARD_TRANSACTION_COUNT_1_H,
@@ -214,6 +232,8 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
         CARD_DECLINE_COUNT_1_H,
         CARD_DECLINE_COUNT_24_H,
         CARD_STATE,
+        CARD_TYPE,
+        CARD_PROGRAM_FAMILY,
         PIN_ENTERED,
         PIN_STATUS,
         WALLET_TYPE,
@@ -256,6 +276,7 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
         PAN_ENTRY_MODE,
         TRANSACTION_AMOUNT,
         CASH_AMOUNT,
+        AMOUNT_CERTAINTY,
         RISK_SCORE,
         CARD_TRANSACTION_COUNT_15_M,
         CARD_TRANSACTION_COUNT_1_H,
@@ -264,6 +285,8 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
         CARD_DECLINE_COUNT_1_H,
         CARD_DECLINE_COUNT_24_H,
         CARD_STATE,
+        CARD_TYPE,
+        CARD_PROGRAM_FAMILY,
         PIN_ENTERED,
         PIN_STATUS,
         WALLET_TYPE,
@@ -310,6 +333,7 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
             PAN_ENTRY_MODE -> Value.PAN_ENTRY_MODE
             TRANSACTION_AMOUNT -> Value.TRANSACTION_AMOUNT
             CASH_AMOUNT -> Value.CASH_AMOUNT
+            AMOUNT_CERTAINTY -> Value.AMOUNT_CERTAINTY
             RISK_SCORE -> Value.RISK_SCORE
             CARD_TRANSACTION_COUNT_15_M -> Value.CARD_TRANSACTION_COUNT_15_M
             CARD_TRANSACTION_COUNT_1_H -> Value.CARD_TRANSACTION_COUNT_1_H
@@ -318,6 +342,8 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
             CARD_DECLINE_COUNT_1_H -> Value.CARD_DECLINE_COUNT_1_H
             CARD_DECLINE_COUNT_24_H -> Value.CARD_DECLINE_COUNT_24_H
             CARD_STATE -> Value.CARD_STATE
+            CARD_TYPE -> Value.CARD_TYPE
+            CARD_PROGRAM_FAMILY -> Value.CARD_PROGRAM_FAMILY
             PIN_ENTERED -> Value.PIN_ENTERED
             PIN_STATUS -> Value.PIN_STATUS
             WALLET_TYPE -> Value.WALLET_TYPE
@@ -361,6 +387,7 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
             PAN_ENTRY_MODE -> Known.PAN_ENTRY_MODE
             TRANSACTION_AMOUNT -> Known.TRANSACTION_AMOUNT
             CASH_AMOUNT -> Known.CASH_AMOUNT
+            AMOUNT_CERTAINTY -> Known.AMOUNT_CERTAINTY
             RISK_SCORE -> Known.RISK_SCORE
             CARD_TRANSACTION_COUNT_15_M -> Known.CARD_TRANSACTION_COUNT_15_M
             CARD_TRANSACTION_COUNT_1_H -> Known.CARD_TRANSACTION_COUNT_1_H
@@ -369,6 +396,8 @@ class ConditionalAttribute @JsonCreator private constructor(private val value: J
             CARD_DECLINE_COUNT_1_H -> Known.CARD_DECLINE_COUNT_1_H
             CARD_DECLINE_COUNT_24_H -> Known.CARD_DECLINE_COUNT_24_H
             CARD_STATE -> Known.CARD_STATE
+            CARD_TYPE -> Known.CARD_TYPE
+            CARD_PROGRAM_FAMILY -> Known.CARD_PROGRAM_FAMILY
             PIN_ENTERED -> Known.PIN_ENTERED
             PIN_STATUS -> Known.PIN_STATUS
             WALLET_TYPE -> Known.WALLET_TYPE

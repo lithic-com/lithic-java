@@ -309,6 +309,12 @@ private constructor(
          * * `WALLET_TYPE`: For transactions using a digital wallet token, indicates the source of
          *   the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`, `SAMSUNG_PAY`, `MASTERPASS`,
          *   `MERCHANT`, `OTHER`, `NONE`.
+         * * `CARD_STATE`: The current state of the card. Valid values are `CLOSED`, `OPEN`,
+         *   `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+         * * `CARD_TYPE`: The type of the card associated with the transaction. Valid values are
+         *   `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+         * * `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`, `OK`,
+         *   `BLOCKED`.
          * * `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an integer
          *   value.
          * * `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time of
@@ -511,6 +517,12 @@ private constructor(
              * * `WALLET_TYPE`: For transactions using a digital wallet token, indicates the source
              *   of the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`, `SAMSUNG_PAY`,
              *   `MASTERPASS`, `MERCHANT`, `OTHER`, `NONE`.
+             * * `CARD_STATE`: The current state of the card. Valid values are `CLOSED`, `OPEN`,
+             *   `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+             * * `CARD_TYPE`: The type of the card associated with the transaction. Valid values are
+             *   `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+             * * `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`, `OK`,
+             *   `BLOCKED`.
              * * `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
              *   integer value.
              * * `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time of
@@ -759,6 +771,12 @@ private constructor(
          * * `WALLET_TYPE`: For transactions using a digital wallet token, indicates the source of
          *   the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`, `SAMSUNG_PAY`, `MASTERPASS`,
          *   `MERCHANT`, `OTHER`, `NONE`.
+         * * `CARD_STATE`: The current state of the card. Valid values are `CLOSED`, `OPEN`,
+         *   `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+         * * `CARD_TYPE`: The type of the card associated with the transaction. Valid values are
+         *   `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+         * * `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`, `OK`,
+         *   `BLOCKED`.
          * * `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an integer
          *   value.
          * * `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time of
@@ -844,6 +862,12 @@ private constructor(
 
                 @JvmField val WALLET_TYPE = of("WALLET_TYPE")
 
+                @JvmField val CARD_STATE = of("CARD_STATE")
+
+                @JvmField val CARD_TYPE = of("CARD_TYPE")
+
+                @JvmField val PIN_STATUS = of("PIN_STATUS")
+
                 @JvmField val CARD_AGE = of("CARD_AGE")
 
                 @JvmField val ACCOUNT_AGE = of("ACCOUNT_AGE")
@@ -891,6 +915,9 @@ private constructor(
                 LIABILITY_SHIFT,
                 PAN_ENTRY_MODE,
                 WALLET_TYPE,
+                CARD_STATE,
+                CARD_TYPE,
+                PIN_STATUS,
                 CARD_AGE,
                 ACCOUNT_AGE,
                 SPEND_VELOCITY_COUNT,
@@ -930,6 +957,9 @@ private constructor(
                 LIABILITY_SHIFT,
                 PAN_ENTRY_MODE,
                 WALLET_TYPE,
+                CARD_STATE,
+                CARD_TYPE,
+                PIN_STATUS,
                 CARD_AGE,
                 ACCOUNT_AGE,
                 SPEND_VELOCITY_COUNT,
@@ -973,6 +1003,9 @@ private constructor(
                     LIABILITY_SHIFT -> Value.LIABILITY_SHIFT
                     PAN_ENTRY_MODE -> Value.PAN_ENTRY_MODE
                     WALLET_TYPE -> Value.WALLET_TYPE
+                    CARD_STATE -> Value.CARD_STATE
+                    CARD_TYPE -> Value.CARD_TYPE
+                    PIN_STATUS -> Value.PIN_STATUS
                     CARD_AGE -> Value.CARD_AGE
                     ACCOUNT_AGE -> Value.ACCOUNT_AGE
                     SPEND_VELOCITY_COUNT -> Value.SPEND_VELOCITY_COUNT
@@ -1014,6 +1047,9 @@ private constructor(
                     LIABILITY_SHIFT -> Known.LIABILITY_SHIFT
                     PAN_ENTRY_MODE -> Known.PAN_ENTRY_MODE
                     WALLET_TYPE -> Known.WALLET_TYPE
+                    CARD_STATE -> Known.CARD_STATE
+                    CARD_TYPE -> Known.CARD_TYPE
+                    PIN_STATUS -> Known.PIN_STATUS
                     CARD_AGE -> Known.CARD_AGE
                     ACCOUNT_AGE -> Known.ACCOUNT_AGE
                     SPEND_VELOCITY_COUNT -> Known.SPEND_VELOCITY_COUNT
