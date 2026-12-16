@@ -5865,6 +5865,8 @@ private constructor(
 
             @JvmField val ACCOUNT_PAUSED = of("ACCOUNT_PAUSED")
 
+            @JvmField val ACCOUNT_STATE_REVIEW = of("ACCOUNT_STATE_REVIEW")
+
             @JvmField val ACCOUNT_STATE_TRANSACTION_FAIL = of("ACCOUNT_STATE_TRANSACTION_FAIL")
 
             @JvmField val APPROVED = of("APPROVED")
@@ -5878,6 +5880,8 @@ private constructor(
             @JvmField val CARD_PAUSED = of("CARD_PAUSED")
 
             @JvmField val DECLINED = of("DECLINED")
+
+            @JvmField val DO_NOT_HONOR_ADVICE = of("DO_NOT_HONOR_ADVICE")
 
             @JvmField val FRAUD_ADVICE = of("FRAUD_ADVICE")
 
@@ -5899,6 +5903,8 @@ private constructor(
 
             @JvmField val MERCHANT_BLACKLIST = of("MERCHANT_BLACKLIST")
 
+            @JvmField val MERCHANT_INVALID_ADVICE = of("MERCHANT_INVALID_ADVICE")
+
             @JvmField val ORIGINAL_NOT_FOUND = of("ORIGINAL_NOT_FOUND")
 
             @JvmField val PREVIOUSLY_COMPLETED = of("PREVIOUSLY_COMPLETED")
@@ -5908,6 +5914,8 @@ private constructor(
             @JvmField val SWITCH_INOPERATIVE_ADVICE = of("SWITCH_INOPERATIVE_ADVICE")
 
             @JvmField val UNAUTHORIZED_MERCHANT = of("UNAUTHORIZED_MERCHANT")
+
+            @JvmField val UNKNOWN_CARDUSER = of("UNKNOWN_CARDUSER")
 
             @JvmField val UNKNOWN_HOST_TIMEOUT = of("UNKNOWN_HOST_TIMEOUT")
 
@@ -5919,6 +5927,7 @@ private constructor(
         /** An enum containing [DeclineResult]'s known values. */
         enum class Known {
             ACCOUNT_PAUSED,
+            ACCOUNT_STATE_REVIEW,
             ACCOUNT_STATE_TRANSACTION_FAIL,
             APPROVED,
             BANK_CONNECTION_ERROR,
@@ -5926,6 +5935,7 @@ private constructor(
             CARD_CLOSED,
             CARD_PAUSED,
             DECLINED,
+            DO_NOT_HONOR_ADVICE,
             FRAUD_ADVICE,
             IGNORED_TTL_EXPIRY,
             SUSPECTED_FRAUD,
@@ -5936,11 +5946,13 @@ private constructor(
             INSUFFICIENT_FUNDS_PRELOAD,
             INVALID_TRANSACTION,
             MERCHANT_BLACKLIST,
+            MERCHANT_INVALID_ADVICE,
             ORIGINAL_NOT_FOUND,
             PREVIOUSLY_COMPLETED,
             SINGLE_USE_RECHARGED,
             SWITCH_INOPERATIVE_ADVICE,
             UNAUTHORIZED_MERCHANT,
+            UNKNOWN_CARDUSER,
             UNKNOWN_HOST_TIMEOUT,
             USER_TRANSACTION_LIMIT,
         }
@@ -5956,6 +5968,7 @@ private constructor(
          */
         enum class Value {
             ACCOUNT_PAUSED,
+            ACCOUNT_STATE_REVIEW,
             ACCOUNT_STATE_TRANSACTION_FAIL,
             APPROVED,
             BANK_CONNECTION_ERROR,
@@ -5963,6 +5976,7 @@ private constructor(
             CARD_CLOSED,
             CARD_PAUSED,
             DECLINED,
+            DO_NOT_HONOR_ADVICE,
             FRAUD_ADVICE,
             IGNORED_TTL_EXPIRY,
             SUSPECTED_FRAUD,
@@ -5973,11 +5987,13 @@ private constructor(
             INSUFFICIENT_FUNDS_PRELOAD,
             INVALID_TRANSACTION,
             MERCHANT_BLACKLIST,
+            MERCHANT_INVALID_ADVICE,
             ORIGINAL_NOT_FOUND,
             PREVIOUSLY_COMPLETED,
             SINGLE_USE_RECHARGED,
             SWITCH_INOPERATIVE_ADVICE,
             UNAUTHORIZED_MERCHANT,
+            UNKNOWN_CARDUSER,
             UNKNOWN_HOST_TIMEOUT,
             USER_TRANSACTION_LIMIT,
             /**
@@ -5997,6 +6013,7 @@ private constructor(
         fun value(): Value =
             when (this) {
                 ACCOUNT_PAUSED -> Value.ACCOUNT_PAUSED
+                ACCOUNT_STATE_REVIEW -> Value.ACCOUNT_STATE_REVIEW
                 ACCOUNT_STATE_TRANSACTION_FAIL -> Value.ACCOUNT_STATE_TRANSACTION_FAIL
                 APPROVED -> Value.APPROVED
                 BANK_CONNECTION_ERROR -> Value.BANK_CONNECTION_ERROR
@@ -6004,6 +6021,7 @@ private constructor(
                 CARD_CLOSED -> Value.CARD_CLOSED
                 CARD_PAUSED -> Value.CARD_PAUSED
                 DECLINED -> Value.DECLINED
+                DO_NOT_HONOR_ADVICE -> Value.DO_NOT_HONOR_ADVICE
                 FRAUD_ADVICE -> Value.FRAUD_ADVICE
                 IGNORED_TTL_EXPIRY -> Value.IGNORED_TTL_EXPIRY
                 SUSPECTED_FRAUD -> Value.SUSPECTED_FRAUD
@@ -6014,11 +6032,13 @@ private constructor(
                 INSUFFICIENT_FUNDS_PRELOAD -> Value.INSUFFICIENT_FUNDS_PRELOAD
                 INVALID_TRANSACTION -> Value.INVALID_TRANSACTION
                 MERCHANT_BLACKLIST -> Value.MERCHANT_BLACKLIST
+                MERCHANT_INVALID_ADVICE -> Value.MERCHANT_INVALID_ADVICE
                 ORIGINAL_NOT_FOUND -> Value.ORIGINAL_NOT_FOUND
                 PREVIOUSLY_COMPLETED -> Value.PREVIOUSLY_COMPLETED
                 SINGLE_USE_RECHARGED -> Value.SINGLE_USE_RECHARGED
                 SWITCH_INOPERATIVE_ADVICE -> Value.SWITCH_INOPERATIVE_ADVICE
                 UNAUTHORIZED_MERCHANT -> Value.UNAUTHORIZED_MERCHANT
+                UNKNOWN_CARDUSER -> Value.UNKNOWN_CARDUSER
                 UNKNOWN_HOST_TIMEOUT -> Value.UNKNOWN_HOST_TIMEOUT
                 USER_TRANSACTION_LIMIT -> Value.USER_TRANSACTION_LIMIT
                 else -> Value._UNKNOWN
@@ -6036,6 +6056,7 @@ private constructor(
         fun known(): Known =
             when (this) {
                 ACCOUNT_PAUSED -> Known.ACCOUNT_PAUSED
+                ACCOUNT_STATE_REVIEW -> Known.ACCOUNT_STATE_REVIEW
                 ACCOUNT_STATE_TRANSACTION_FAIL -> Known.ACCOUNT_STATE_TRANSACTION_FAIL
                 APPROVED -> Known.APPROVED
                 BANK_CONNECTION_ERROR -> Known.BANK_CONNECTION_ERROR
@@ -6043,6 +6064,7 @@ private constructor(
                 CARD_CLOSED -> Known.CARD_CLOSED
                 CARD_PAUSED -> Known.CARD_PAUSED
                 DECLINED -> Known.DECLINED
+                DO_NOT_HONOR_ADVICE -> Known.DO_NOT_HONOR_ADVICE
                 FRAUD_ADVICE -> Known.FRAUD_ADVICE
                 IGNORED_TTL_EXPIRY -> Known.IGNORED_TTL_EXPIRY
                 SUSPECTED_FRAUD -> Known.SUSPECTED_FRAUD
@@ -6053,11 +6075,13 @@ private constructor(
                 INSUFFICIENT_FUNDS_PRELOAD -> Known.INSUFFICIENT_FUNDS_PRELOAD
                 INVALID_TRANSACTION -> Known.INVALID_TRANSACTION
                 MERCHANT_BLACKLIST -> Known.MERCHANT_BLACKLIST
+                MERCHANT_INVALID_ADVICE -> Known.MERCHANT_INVALID_ADVICE
                 ORIGINAL_NOT_FOUND -> Known.ORIGINAL_NOT_FOUND
                 PREVIOUSLY_COMPLETED -> Known.PREVIOUSLY_COMPLETED
                 SINGLE_USE_RECHARGED -> Known.SINGLE_USE_RECHARGED
                 SWITCH_INOPERATIVE_ADVICE -> Known.SWITCH_INOPERATIVE_ADVICE
                 UNAUTHORIZED_MERCHANT -> Known.UNAUTHORIZED_MERCHANT
+                UNKNOWN_CARDUSER -> Known.UNKNOWN_CARDUSER
                 UNKNOWN_HOST_TIMEOUT -> Known.UNKNOWN_HOST_TIMEOUT
                 USER_TRANSACTION_LIMIT -> Known.USER_TRANSACTION_LIMIT
                 else -> throw LithicInvalidDataException("Unknown DeclineResult: $value")
@@ -10833,6 +10857,8 @@ private constructor(
 
                 @JvmField val ACCOUNT_PAUSED = of("ACCOUNT_PAUSED")
 
+                @JvmField val ACCOUNT_STATE_REVIEW = of("ACCOUNT_STATE_REVIEW")
+
                 @JvmField val ACCOUNT_STATE_TRANSACTION_FAIL = of("ACCOUNT_STATE_TRANSACTION_FAIL")
 
                 @JvmField val APPROVED = of("APPROVED")
@@ -10846,6 +10872,8 @@ private constructor(
                 @JvmField val CARD_PAUSED = of("CARD_PAUSED")
 
                 @JvmField val DECLINED = of("DECLINED")
+
+                @JvmField val DO_NOT_HONOR_ADVICE = of("DO_NOT_HONOR_ADVICE")
 
                 @JvmField val FRAUD_ADVICE = of("FRAUD_ADVICE")
 
@@ -10867,6 +10895,8 @@ private constructor(
 
                 @JvmField val MERCHANT_BLACKLIST = of("MERCHANT_BLACKLIST")
 
+                @JvmField val MERCHANT_INVALID_ADVICE = of("MERCHANT_INVALID_ADVICE")
+
                 @JvmField val ORIGINAL_NOT_FOUND = of("ORIGINAL_NOT_FOUND")
 
                 @JvmField val PREVIOUSLY_COMPLETED = of("PREVIOUSLY_COMPLETED")
@@ -10876,6 +10906,8 @@ private constructor(
                 @JvmField val SWITCH_INOPERATIVE_ADVICE = of("SWITCH_INOPERATIVE_ADVICE")
 
                 @JvmField val UNAUTHORIZED_MERCHANT = of("UNAUTHORIZED_MERCHANT")
+
+                @JvmField val UNKNOWN_CARDUSER = of("UNKNOWN_CARDUSER")
 
                 @JvmField val UNKNOWN_HOST_TIMEOUT = of("UNKNOWN_HOST_TIMEOUT")
 
@@ -10887,6 +10919,7 @@ private constructor(
             /** An enum containing [DeclineResult]'s known values. */
             enum class Known {
                 ACCOUNT_PAUSED,
+                ACCOUNT_STATE_REVIEW,
                 ACCOUNT_STATE_TRANSACTION_FAIL,
                 APPROVED,
                 BANK_CONNECTION_ERROR,
@@ -10894,6 +10927,7 @@ private constructor(
                 CARD_CLOSED,
                 CARD_PAUSED,
                 DECLINED,
+                DO_NOT_HONOR_ADVICE,
                 FRAUD_ADVICE,
                 IGNORED_TTL_EXPIRY,
                 SUSPECTED_FRAUD,
@@ -10904,11 +10938,13 @@ private constructor(
                 INSUFFICIENT_FUNDS_PRELOAD,
                 INVALID_TRANSACTION,
                 MERCHANT_BLACKLIST,
+                MERCHANT_INVALID_ADVICE,
                 ORIGINAL_NOT_FOUND,
                 PREVIOUSLY_COMPLETED,
                 SINGLE_USE_RECHARGED,
                 SWITCH_INOPERATIVE_ADVICE,
                 UNAUTHORIZED_MERCHANT,
+                UNKNOWN_CARDUSER,
                 UNKNOWN_HOST_TIMEOUT,
                 USER_TRANSACTION_LIMIT,
             }
@@ -10924,6 +10960,7 @@ private constructor(
              */
             enum class Value {
                 ACCOUNT_PAUSED,
+                ACCOUNT_STATE_REVIEW,
                 ACCOUNT_STATE_TRANSACTION_FAIL,
                 APPROVED,
                 BANK_CONNECTION_ERROR,
@@ -10931,6 +10968,7 @@ private constructor(
                 CARD_CLOSED,
                 CARD_PAUSED,
                 DECLINED,
+                DO_NOT_HONOR_ADVICE,
                 FRAUD_ADVICE,
                 IGNORED_TTL_EXPIRY,
                 SUSPECTED_FRAUD,
@@ -10941,11 +10979,13 @@ private constructor(
                 INSUFFICIENT_FUNDS_PRELOAD,
                 INVALID_TRANSACTION,
                 MERCHANT_BLACKLIST,
+                MERCHANT_INVALID_ADVICE,
                 ORIGINAL_NOT_FOUND,
                 PREVIOUSLY_COMPLETED,
                 SINGLE_USE_RECHARGED,
                 SWITCH_INOPERATIVE_ADVICE,
                 UNAUTHORIZED_MERCHANT,
+                UNKNOWN_CARDUSER,
                 UNKNOWN_HOST_TIMEOUT,
                 USER_TRANSACTION_LIMIT,
                 /**
@@ -10965,6 +11005,7 @@ private constructor(
             fun value(): Value =
                 when (this) {
                     ACCOUNT_PAUSED -> Value.ACCOUNT_PAUSED
+                    ACCOUNT_STATE_REVIEW -> Value.ACCOUNT_STATE_REVIEW
                     ACCOUNT_STATE_TRANSACTION_FAIL -> Value.ACCOUNT_STATE_TRANSACTION_FAIL
                     APPROVED -> Value.APPROVED
                     BANK_CONNECTION_ERROR -> Value.BANK_CONNECTION_ERROR
@@ -10972,6 +11013,7 @@ private constructor(
                     CARD_CLOSED -> Value.CARD_CLOSED
                     CARD_PAUSED -> Value.CARD_PAUSED
                     DECLINED -> Value.DECLINED
+                    DO_NOT_HONOR_ADVICE -> Value.DO_NOT_HONOR_ADVICE
                     FRAUD_ADVICE -> Value.FRAUD_ADVICE
                     IGNORED_TTL_EXPIRY -> Value.IGNORED_TTL_EXPIRY
                     SUSPECTED_FRAUD -> Value.SUSPECTED_FRAUD
@@ -10982,11 +11024,13 @@ private constructor(
                     INSUFFICIENT_FUNDS_PRELOAD -> Value.INSUFFICIENT_FUNDS_PRELOAD
                     INVALID_TRANSACTION -> Value.INVALID_TRANSACTION
                     MERCHANT_BLACKLIST -> Value.MERCHANT_BLACKLIST
+                    MERCHANT_INVALID_ADVICE -> Value.MERCHANT_INVALID_ADVICE
                     ORIGINAL_NOT_FOUND -> Value.ORIGINAL_NOT_FOUND
                     PREVIOUSLY_COMPLETED -> Value.PREVIOUSLY_COMPLETED
                     SINGLE_USE_RECHARGED -> Value.SINGLE_USE_RECHARGED
                     SWITCH_INOPERATIVE_ADVICE -> Value.SWITCH_INOPERATIVE_ADVICE
                     UNAUTHORIZED_MERCHANT -> Value.UNAUTHORIZED_MERCHANT
+                    UNKNOWN_CARDUSER -> Value.UNKNOWN_CARDUSER
                     UNKNOWN_HOST_TIMEOUT -> Value.UNKNOWN_HOST_TIMEOUT
                     USER_TRANSACTION_LIMIT -> Value.USER_TRANSACTION_LIMIT
                     else -> Value._UNKNOWN
@@ -11004,6 +11048,7 @@ private constructor(
             fun known(): Known =
                 when (this) {
                     ACCOUNT_PAUSED -> Known.ACCOUNT_PAUSED
+                    ACCOUNT_STATE_REVIEW -> Known.ACCOUNT_STATE_REVIEW
                     ACCOUNT_STATE_TRANSACTION_FAIL -> Known.ACCOUNT_STATE_TRANSACTION_FAIL
                     APPROVED -> Known.APPROVED
                     BANK_CONNECTION_ERROR -> Known.BANK_CONNECTION_ERROR
@@ -11011,6 +11056,7 @@ private constructor(
                     CARD_CLOSED -> Known.CARD_CLOSED
                     CARD_PAUSED -> Known.CARD_PAUSED
                     DECLINED -> Known.DECLINED
+                    DO_NOT_HONOR_ADVICE -> Known.DO_NOT_HONOR_ADVICE
                     FRAUD_ADVICE -> Known.FRAUD_ADVICE
                     IGNORED_TTL_EXPIRY -> Known.IGNORED_TTL_EXPIRY
                     SUSPECTED_FRAUD -> Known.SUSPECTED_FRAUD
@@ -11021,11 +11067,13 @@ private constructor(
                     INSUFFICIENT_FUNDS_PRELOAD -> Known.INSUFFICIENT_FUNDS_PRELOAD
                     INVALID_TRANSACTION -> Known.INVALID_TRANSACTION
                     MERCHANT_BLACKLIST -> Known.MERCHANT_BLACKLIST
+                    MERCHANT_INVALID_ADVICE -> Known.MERCHANT_INVALID_ADVICE
                     ORIGINAL_NOT_FOUND -> Known.ORIGINAL_NOT_FOUND
                     PREVIOUSLY_COMPLETED -> Known.PREVIOUSLY_COMPLETED
                     SINGLE_USE_RECHARGED -> Known.SINGLE_USE_RECHARGED
                     SWITCH_INOPERATIVE_ADVICE -> Known.SWITCH_INOPERATIVE_ADVICE
                     UNAUTHORIZED_MERCHANT -> Known.UNAUTHORIZED_MERCHANT
+                    UNKNOWN_CARDUSER -> Known.UNKNOWN_CARDUSER
                     UNKNOWN_HOST_TIMEOUT -> Known.UNKNOWN_HOST_TIMEOUT
                     USER_TRANSACTION_LIMIT -> Known.USER_TRANSACTION_LIMIT
                     else -> throw LithicInvalidDataException("Unknown DeclineResult: $value")
