@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.139.0](https://github.com/lithic-com/lithic-java/compare/v0.138.0...v0.139.0) (2026-12-16)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment and financial transaction events ([04f8e26](https://github.com/lithic-com/lithic-java/commit/04f8e26f08c4a1da0b619da678273daa784e2cdb))
+* **api:** add ATM_DEPOSIT_MISSING reason to dispute intake claims ([ba8e481](https://github.com/lithic-com/lithic-java/commit/ba8e481e9b8826b42f213f8da5db926ec5caeaaf))
+* **api:** add card type, card program family, and amount certainty attributes to auth rules ([aa9012a](https://github.com/lithic-com/lithic-java/commit/aa9012a22ab2b0f66573848110e07866ef2fff0e))
+* **api:** add card_tags filter to list auth rules endpoint ([53e7110](https://github.com/lithic-com/lithic-java/commit/53e7110765bba81555f3bbde5a41ee514babaa98))
+* **api:** add currency field to statement, loan tape, and installment plan responses ([f645f46](https://github.com/lithic-com/lithic-java/commit/f645f4692d8d49ea8082f79445bec107939b2f1c))
+* **api:** add external interest earned event types to management operations ([10f8f4d](https://github.com/lithic-com/lithic-java/commit/10f8f4de70ad5e32f274e1b77a28534a21e5c12f))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([7e56768](https://github.com/lithic-com/lithic-java/commit/7e5676892a87eefed4618d149e1c365954ef7b00))
+* **api:** add new decline result values to transaction and transaction event result ([fadef57](https://github.com/lithic-com/lithic-java/commit/fadef57661a7077a1ec12e730ccfa7612219ab08))
+* **api:** Remove deprecated verification_address from the account spec ([d50141b](https://github.com/lithic-com/lithic-java/commit/d50141b9ae887c8f23ae0603d2dcc279e1d4c2a6))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([6468cdd](https://github.com/lithic-com/lithic-java/commit/6468cdd9dd0d0b3b0dd849b7e5399f272d0a63f6))
+
+
+### Documentation
+
+* **api:** clarify transaction event detailed_results include the ASA failure on fallback declines ([807385d](https://github.com/lithic-com/lithic-java/commit/807385dfbc3b4bbede04f712ef603a2abed68a7b))
+
 ## [0.138.0](https://github.com/lithic-com/lithic-java/compare/v0.137.0...v0.138.0) (2026-12-03)
 
 
