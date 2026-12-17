@@ -67,7 +67,7 @@ interface EventServiceAsync {
     fun retrieve(eventToken: String, requestOptions: RequestOptions): CompletableFuture<Event> =
         retrieve(eventToken, EventRetrieveParams.none(), requestOptions)
 
-    /** List all events. */
+    /** List all events. Events older than 90 days are not returned. */
     fun list(): CompletableFuture<EventListPageAsync> = list(EventListParams.none())
 
     /** @see list */

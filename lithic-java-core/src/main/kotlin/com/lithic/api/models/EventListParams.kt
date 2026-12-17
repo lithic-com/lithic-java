@@ -16,7 +16,7 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** List all events. */
+/** List all events. Events older than 90 days are not returned. */
 class EventListParams
 private constructor(
     private val begin: OffsetDateTime?,

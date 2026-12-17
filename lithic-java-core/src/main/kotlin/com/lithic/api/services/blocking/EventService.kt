@@ -64,7 +64,7 @@ interface EventService {
     fun retrieve(eventToken: String, requestOptions: RequestOptions): Event =
         retrieve(eventToken, EventRetrieveParams.none(), requestOptions)
 
-    /** List all events. */
+    /** List all events. Events older than 90 days are not returned. */
     fun list(): EventListPage = list(EventListParams.none())
 
     /** @see list */
