@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.140.0](https://github.com/lithic-com/lithic-java/compare/v0.139.0...v0.140.0) (2026-12-18)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([5ba567e](https://github.com/lithic-com/lithic-java/commit/5ba567e770818288a7b1fa19e867408ba5044e90))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([a0ddeb7](https://github.com/lithic-com/lithic-java/commit/a0ddeb7816c9c80e54796cc95f6812f97a2287c2))
+
+
+### Documentation
+
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([1469074](https://github.com/lithic-com/lithic-java/commit/14690740655b60cc602f3be6cefac1765c86dab4))
+
 ## [0.139.0](https://github.com/lithic-com/lithic-java/compare/v0.138.0...v0.139.0) (2026-12-16)
 
 
