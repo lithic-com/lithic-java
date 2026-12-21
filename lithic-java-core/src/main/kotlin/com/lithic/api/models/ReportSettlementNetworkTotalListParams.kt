@@ -23,7 +23,13 @@ private constructor(
     private val end: OffsetDateTime?,
     private val endingBefore: String?,
     private val institutionId: String?,
+    private val lithicReportDate: LocalDate?,
+    private val lithicReportDateBegin: LocalDate?,
+    private val lithicReportDateEnd: LocalDate?,
     private val network: Network?,
+    private val networkReportDate: LocalDate?,
+    private val networkReportDateBegin: LocalDate?,
+    private val networkReportDateEnd: LocalDate?,
     private val pageSize: Long?,
     private val reportDate: LocalDate?,
     private val reportDateBegin: LocalDate?,
@@ -55,22 +61,58 @@ private constructor(
     /** Institution ID to filter on. */
     fun institutionId(): Optional<String> = Optional.ofNullable(institutionId)
 
+    /**
+     * Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in conjunction
+     * with lithic_report_date_begin or lithic_report_date_end
+     */
+    fun lithicReportDate(): Optional<LocalDate> = Optional.ofNullable(lithicReportDate)
+
+    /** Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD) */
+    fun lithicReportDateBegin(): Optional<LocalDate> = Optional.ofNullable(lithicReportDateBegin)
+
+    /** Latest Lithic report date to filter on, inclusive (YYYY-MM-DD) */
+    fun lithicReportDateEnd(): Optional<LocalDate> = Optional.ofNullable(lithicReportDateEnd)
+
     /** Network to filter on. */
     fun network(): Optional<Network> = Optional.ofNullable(network)
+
+    /**
+     * Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in conjunction
+     * with network_report_date_begin, network_report_date_end or the report_date parameters
+     */
+    fun networkReportDate(): Optional<LocalDate> = Optional.ofNullable(networkReportDate)
+
+    /**
+     * Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be populated in
+     * conjunction with the report_date parameters
+     */
+    fun networkReportDateBegin(): Optional<LocalDate> = Optional.ofNullable(networkReportDateBegin)
+
+    /**
+     * Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be populated in
+     * conjunction with the report_date parameters
+     */
+    fun networkReportDateEnd(): Optional<LocalDate> = Optional.ofNullable(networkReportDateEnd)
 
     /** Number of records per page. */
     fun pageSize(): Optional<Long> = Optional.ofNullable(pageSize)
 
     /**
-     * Singular report date to filter on (YYYY-MM-DD). Cannot be populated in conjunction with
-     * report_date_begin or report_date_end.
+     * Deprecated: Use network_report_date. Singular report date to filter on (YYYY-MM-DD). Cannot
+     * be populated in conjunction with report_date_begin or report_date_end
      */
     fun reportDate(): Optional<LocalDate> = Optional.ofNullable(reportDate)
 
-    /** Earliest report date to filter on, inclusive (YYYY-MM-DD). */
+    /**
+     * Deprecated: Use network_report_date_begin. Earliest report date to filter on, inclusive
+     * (YYYY-MM-DD)
+     */
     fun reportDateBegin(): Optional<LocalDate> = Optional.ofNullable(reportDateBegin)
 
-    /** Latest report date to filter on, inclusive (YYYY-MM-DD). */
+    /**
+     * Deprecated: Use network_report_date_end. Latest report date to filter on, inclusive
+     * (YYYY-MM-DD)
+     */
     fun reportDateEnd(): Optional<LocalDate> = Optional.ofNullable(reportDateEnd)
 
     /** Settlement institution ID to filter on. */
@@ -108,7 +150,13 @@ private constructor(
         private var end: OffsetDateTime? = null
         private var endingBefore: String? = null
         private var institutionId: String? = null
+        private var lithicReportDate: LocalDate? = null
+        private var lithicReportDateBegin: LocalDate? = null
+        private var lithicReportDateEnd: LocalDate? = null
         private var network: Network? = null
+        private var networkReportDate: LocalDate? = null
+        private var networkReportDateBegin: LocalDate? = null
+        private var networkReportDateEnd: LocalDate? = null
         private var pageSize: Long? = null
         private var reportDate: LocalDate? = null
         private var reportDateBegin: LocalDate? = null
@@ -126,7 +174,13 @@ private constructor(
             end = reportSettlementNetworkTotalListParams.end
             endingBefore = reportSettlementNetworkTotalListParams.endingBefore
             institutionId = reportSettlementNetworkTotalListParams.institutionId
+            lithicReportDate = reportSettlementNetworkTotalListParams.lithicReportDate
+            lithicReportDateBegin = reportSettlementNetworkTotalListParams.lithicReportDateBegin
+            lithicReportDateEnd = reportSettlementNetworkTotalListParams.lithicReportDateEnd
             network = reportSettlementNetworkTotalListParams.network
+            networkReportDate = reportSettlementNetworkTotalListParams.networkReportDate
+            networkReportDateBegin = reportSettlementNetworkTotalListParams.networkReportDateBegin
+            networkReportDateEnd = reportSettlementNetworkTotalListParams.networkReportDateEnd
             pageSize = reportSettlementNetworkTotalListParams.pageSize
             reportDate = reportSettlementNetworkTotalListParams.reportDate
             reportDateBegin = reportSettlementNetworkTotalListParams.reportDateBegin
@@ -172,11 +226,89 @@ private constructor(
         fun institutionId(institutionId: Optional<String>) =
             institutionId(institutionId.getOrNull())
 
+        /**
+         * Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in conjunction
+         * with lithic_report_date_begin or lithic_report_date_end
+         */
+        fun lithicReportDate(lithicReportDate: LocalDate?) = apply {
+            this.lithicReportDate = lithicReportDate
+        }
+
+        /** Alias for calling [Builder.lithicReportDate] with `lithicReportDate.orElse(null)`. */
+        fun lithicReportDate(lithicReportDate: Optional<LocalDate>) =
+            lithicReportDate(lithicReportDate.getOrNull())
+
+        /** Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD) */
+        fun lithicReportDateBegin(lithicReportDateBegin: LocalDate?) = apply {
+            this.lithicReportDateBegin = lithicReportDateBegin
+        }
+
+        /**
+         * Alias for calling [Builder.lithicReportDateBegin] with
+         * `lithicReportDateBegin.orElse(null)`.
+         */
+        fun lithicReportDateBegin(lithicReportDateBegin: Optional<LocalDate>) =
+            lithicReportDateBegin(lithicReportDateBegin.getOrNull())
+
+        /** Latest Lithic report date to filter on, inclusive (YYYY-MM-DD) */
+        fun lithicReportDateEnd(lithicReportDateEnd: LocalDate?) = apply {
+            this.lithicReportDateEnd = lithicReportDateEnd
+        }
+
+        /**
+         * Alias for calling [Builder.lithicReportDateEnd] with `lithicReportDateEnd.orElse(null)`.
+         */
+        fun lithicReportDateEnd(lithicReportDateEnd: Optional<LocalDate>) =
+            lithicReportDateEnd(lithicReportDateEnd.getOrNull())
+
         /** Network to filter on. */
         fun network(network: Network?) = apply { this.network = network }
 
         /** Alias for calling [Builder.network] with `network.orElse(null)`. */
         fun network(network: Optional<Network>) = network(network.getOrNull())
+
+        /**
+         * Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in
+         * conjunction with network_report_date_begin, network_report_date_end or the report_date
+         * parameters
+         */
+        fun networkReportDate(networkReportDate: LocalDate?) = apply {
+            this.networkReportDate = networkReportDate
+        }
+
+        /** Alias for calling [Builder.networkReportDate] with `networkReportDate.orElse(null)`. */
+        fun networkReportDate(networkReportDate: Optional<LocalDate>) =
+            networkReportDate(networkReportDate.getOrNull())
+
+        /**
+         * Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be populated in
+         * conjunction with the report_date parameters
+         */
+        fun networkReportDateBegin(networkReportDateBegin: LocalDate?) = apply {
+            this.networkReportDateBegin = networkReportDateBegin
+        }
+
+        /**
+         * Alias for calling [Builder.networkReportDateBegin] with
+         * `networkReportDateBegin.orElse(null)`.
+         */
+        fun networkReportDateBegin(networkReportDateBegin: Optional<LocalDate>) =
+            networkReportDateBegin(networkReportDateBegin.getOrNull())
+
+        /**
+         * Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be populated in
+         * conjunction with the report_date parameters
+         */
+        fun networkReportDateEnd(networkReportDateEnd: LocalDate?) = apply {
+            this.networkReportDateEnd = networkReportDateEnd
+        }
+
+        /**
+         * Alias for calling [Builder.networkReportDateEnd] with
+         * `networkReportDateEnd.orElse(null)`.
+         */
+        fun networkReportDateEnd(networkReportDateEnd: Optional<LocalDate>) =
+            networkReportDateEnd(networkReportDateEnd.getOrNull())
 
         /** Number of records per page. */
         fun pageSize(pageSize: Long?) = apply { this.pageSize = pageSize }
@@ -192,15 +324,18 @@ private constructor(
         fun pageSize(pageSize: Optional<Long>) = pageSize(pageSize.getOrNull())
 
         /**
-         * Singular report date to filter on (YYYY-MM-DD). Cannot be populated in conjunction with
-         * report_date_begin or report_date_end.
+         * Deprecated: Use network_report_date. Singular report date to filter on (YYYY-MM-DD).
+         * Cannot be populated in conjunction with report_date_begin or report_date_end
          */
         fun reportDate(reportDate: LocalDate?) = apply { this.reportDate = reportDate }
 
         /** Alias for calling [Builder.reportDate] with `reportDate.orElse(null)`. */
         fun reportDate(reportDate: Optional<LocalDate>) = reportDate(reportDate.getOrNull())
 
-        /** Earliest report date to filter on, inclusive (YYYY-MM-DD). */
+        /**
+         * Deprecated: Use network_report_date_begin. Earliest report date to filter on, inclusive
+         * (YYYY-MM-DD)
+         */
         fun reportDateBegin(reportDateBegin: LocalDate?) = apply {
             this.reportDateBegin = reportDateBegin
         }
@@ -209,7 +344,10 @@ private constructor(
         fun reportDateBegin(reportDateBegin: Optional<LocalDate>) =
             reportDateBegin(reportDateBegin.getOrNull())
 
-        /** Latest report date to filter on, inclusive (YYYY-MM-DD). */
+        /**
+         * Deprecated: Use network_report_date_end. Latest report date to filter on, inclusive
+         * (YYYY-MM-DD)
+         */
         fun reportDateEnd(reportDateEnd: LocalDate?) = apply { this.reportDateEnd = reportDateEnd }
 
         /** Alias for calling [Builder.reportDateEnd] with `reportDateEnd.orElse(null)`. */
@@ -347,7 +485,13 @@ private constructor(
                 end,
                 endingBefore,
                 institutionId,
+                lithicReportDate,
+                lithicReportDateBegin,
+                lithicReportDateEnd,
                 network,
+                networkReportDate,
+                networkReportDateBegin,
+                networkReportDateEnd,
                 pageSize,
                 reportDate,
                 reportDateBegin,
@@ -368,7 +512,13 @@ private constructor(
                 end?.let { put("end", DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(it)) }
                 endingBefore?.let { put("ending_before", it) }
                 institutionId?.let { put("institution_id", it) }
+                lithicReportDate?.let { put("lithic_report_date", it.toString()) }
+                lithicReportDateBegin?.let { put("lithic_report_date_begin", it.toString()) }
+                lithicReportDateEnd?.let { put("lithic_report_date_end", it.toString()) }
                 network?.let { put("network", it.toString()) }
+                networkReportDate?.let { put("network_report_date", it.toString()) }
+                networkReportDateBegin?.let { put("network_report_date_begin", it.toString()) }
+                networkReportDateEnd?.let { put("network_report_date_end", it.toString()) }
                 pageSize?.let { put("page_size", it.toString()) }
                 reportDate?.let { put("report_date", it.toString()) }
                 reportDateBegin?.let { put("report_date_begin", it.toString()) }
@@ -406,6 +556,10 @@ private constructor(
 
             @JvmField val INTERLINK = of("INTERLINK")
 
+            @JvmField val MONEYPASS = of("MONEYPASS")
+
+            @JvmField val NYCE = of("NYCE")
+
             @JvmStatic fun of(value: String) = Network(JsonField.of(value))
         }
 
@@ -417,6 +571,8 @@ private constructor(
             MASTERCARD,
             MAESTRO,
             INTERLINK,
+            MONEYPASS,
+            NYCE,
         }
 
         /**
@@ -435,6 +591,8 @@ private constructor(
             MASTERCARD,
             MAESTRO,
             INTERLINK,
+            MONEYPASS,
+            NYCE,
             /** An enum member indicating that [Network] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -454,6 +612,8 @@ private constructor(
                 MASTERCARD -> Value.MASTERCARD
                 MAESTRO -> Value.MAESTRO
                 INTERLINK -> Value.INTERLINK
+                MONEYPASS -> Value.MONEYPASS
+                NYCE -> Value.NYCE
                 else -> Value._UNKNOWN
             }
 
@@ -474,6 +634,8 @@ private constructor(
                 MASTERCARD -> Known.MASTERCARD
                 MAESTRO -> Known.MAESTRO
                 INTERLINK -> Known.INTERLINK
+                MONEYPASS -> Known.MONEYPASS
+                NYCE -> Known.NYCE
                 else -> throw LithicInvalidDataException("Unknown Network: $value")
             }
 
@@ -548,7 +710,13 @@ private constructor(
             end == other.end &&
             endingBefore == other.endingBefore &&
             institutionId == other.institutionId &&
+            lithicReportDate == other.lithicReportDate &&
+            lithicReportDateBegin == other.lithicReportDateBegin &&
+            lithicReportDateEnd == other.lithicReportDateEnd &&
             network == other.network &&
+            networkReportDate == other.networkReportDate &&
+            networkReportDateBegin == other.networkReportDateBegin &&
+            networkReportDateEnd == other.networkReportDateEnd &&
             pageSize == other.pageSize &&
             reportDate == other.reportDate &&
             reportDateBegin == other.reportDateBegin &&
@@ -565,7 +733,13 @@ private constructor(
             end,
             endingBefore,
             institutionId,
+            lithicReportDate,
+            lithicReportDateBegin,
+            lithicReportDateEnd,
             network,
+            networkReportDate,
+            networkReportDateBegin,
+            networkReportDateEnd,
             pageSize,
             reportDate,
             reportDateBegin,
@@ -577,5 +751,5 @@ private constructor(
         )
 
     override fun toString() =
-        "ReportSettlementNetworkTotalListParams{begin=$begin, end=$end, endingBefore=$endingBefore, institutionId=$institutionId, network=$network, pageSize=$pageSize, reportDate=$reportDate, reportDateBegin=$reportDateBegin, reportDateEnd=$reportDateEnd, settlementInstitutionId=$settlementInstitutionId, startingAfter=$startingAfter, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "ReportSettlementNetworkTotalListParams{begin=$begin, end=$end, endingBefore=$endingBefore, institutionId=$institutionId, lithicReportDate=$lithicReportDate, lithicReportDateBegin=$lithicReportDateBegin, lithicReportDateEnd=$lithicReportDateEnd, network=$network, networkReportDate=$networkReportDate, networkReportDateBegin=$networkReportDateBegin, networkReportDateEnd=$networkReportDateEnd, pageSize=$pageSize, reportDate=$reportDate, reportDateBegin=$reportDateBegin, reportDateEnd=$reportDateEnd, settlementInstitutionId=$settlementInstitutionId, startingAfter=$startingAfter, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }
