@@ -20,6 +20,7 @@ import com.lithic.api.core.prepare
 import com.lithic.api.models.Card
 import com.lithic.api.models.CardConvertPhysicalParams
 import com.lithic.api.models.CardCreateParams
+import com.lithic.api.models.CardCreateWithPanParams
 import com.lithic.api.models.CardEmbedParams
 import com.lithic.api.models.CardGetEmbedHtmlParams
 import com.lithic.api.models.CardGetEmbedUrlParams
@@ -34,6 +35,7 @@ import com.lithic.api.models.CardRenewParams
 import com.lithic.api.models.CardRetrieveParams
 import com.lithic.api.models.CardRetrieveSignalsParams
 import com.lithic.api.models.CardRetrieveSpendLimitsParams
+import com.lithic.api.models.CardRetrieveWithPanParams
 import com.lithic.api.models.CardSearchByPanParams
 import com.lithic.api.models.CardSpendLimits
 import com.lithic.api.models.CardUpdateParams
@@ -95,6 +97,13 @@ class CardServiceImpl internal constructor(private val clientOptions: ClientOpti
         // post /v1/cards/{card_token}/convert_physical
         withRawResponse().convertPhysical(params, requestOptions).parse()
 
+    override fun createWithPan(
+        params: CardCreateWithPanParams,
+        requestOptions: RequestOptions,
+    ): Card =
+        // post /v1/cards/with_pan
+        withRawResponse().createWithPan(params, requestOptions).parse()
+
     @Deprecated("deprecated")
     override fun embed(params: CardEmbedParams, requestOptions: RequestOptions): String =
         // get /v1/embed/card
@@ -135,6 +144,13 @@ class CardServiceImpl internal constructor(private val clientOptions: ClientOpti
     ): CardSpendLimits =
         // get /v1/cards/{card_token}/spend_limits
         withRawResponse().retrieveSpendLimits(params, requestOptions).parse()
+
+    override fun retrieveWithPan(
+        params: CardRetrieveWithPanParams,
+        requestOptions: RequestOptions,
+    ): Card =
+        // get /v1/cards/{card_token}/with_pan
+        withRawResponse().retrieveWithPan(params, requestOptions).parse()
 
     override fun searchByPan(params: CardSearchByPanParams, requestOptions: RequestOptions): Card =
         // post /v1/cards/search_by_pan
@@ -316,6 +332,34 @@ class CardServiceImpl internal constructor(private val clientOptions: ClientOpti
             return errorHandler.handle(response).parseable {
                 response
                     .use { convertPhysicalHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val createWithPanHandler: Handler<Card> =
+            jsonHandler<Card>(clientOptions.jsonMapper)
+
+        override fun createWithPan(
+            params: CardCreateWithPanParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Card> {
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("v1", "cards", "with_pan")
+                    .body(json(clientOptions.jsonMapper, params._body()))
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { createWithPanHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()
@@ -520,6 +564,36 @@ class CardServiceImpl internal constructor(private val clientOptions: ClientOpti
             return errorHandler.handle(response).parseable {
                 response
                     .use { retrieveSpendLimitsHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val retrieveWithPanHandler: Handler<Card> =
+            jsonHandler<Card>(clientOptions.jsonMapper)
+
+        override fun retrieveWithPan(
+            params: CardRetrieveWithPanParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Card> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("cardToken", params.cardToken().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.GET)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("v1", "cards", params._pathParam(0), "with_pan")
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { retrieveWithPanHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()

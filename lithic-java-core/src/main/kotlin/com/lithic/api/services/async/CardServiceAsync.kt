@@ -8,6 +8,7 @@ import com.lithic.api.core.http.HttpResponseFor
 import com.lithic.api.models.Card
 import com.lithic.api.models.CardConvertPhysicalParams
 import com.lithic.api.models.CardCreateParams
+import com.lithic.api.models.CardCreateWithPanParams
 import com.lithic.api.models.CardEmbedParams
 import com.lithic.api.models.CardGetEmbedHtmlParams
 import com.lithic.api.models.CardGetEmbedUrlParams
@@ -21,6 +22,7 @@ import com.lithic.api.models.CardRenewParams
 import com.lithic.api.models.CardRetrieveParams
 import com.lithic.api.models.CardRetrieveSignalsParams
 import com.lithic.api.models.CardRetrieveSpendLimitsParams
+import com.lithic.api.models.CardRetrieveWithPanParams
 import com.lithic.api.models.CardSearchByPanParams
 import com.lithic.api.models.CardSpendLimits
 import com.lithic.api.models.CardUpdateParams
@@ -178,6 +180,20 @@ interface CardServiceAsync {
     /** @see convertPhysical */
     fun convertPhysical(
         params: CardConvertPhysicalParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Card>
+
+    /**
+     * Create a card and return it including the full PAN, and optionally the CVV. Accepts the same
+     * parameters as Create card, except `bulk_order_token`, which is not supported. Requires PCI
+     * access on your program.
+     */
+    fun createWithPan(params: CardCreateWithPanParams): CompletableFuture<Card> =
+        createWithPan(params, RequestOptions.none())
+
+    /** @see createWithPan */
+    fun createWithPan(
+        params: CardCreateWithPanParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<Card>
 
@@ -446,10 +462,49 @@ interface CardServiceAsync {
         retrieveSpendLimits(cardToken, CardRetrieveSpendLimitsParams.none(), requestOptions)
 
     /**
+     * Get a card including the full PAN, and optionally the CVV. Requires PCI access on your
+     * program.
+     */
+    fun retrieveWithPan(cardToken: String): CompletableFuture<Card> =
+        retrieveWithPan(cardToken, CardRetrieveWithPanParams.none())
+
+    /** @see retrieveWithPan */
+    fun retrieveWithPan(
+        cardToken: String,
+        params: CardRetrieveWithPanParams = CardRetrieveWithPanParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Card> =
+        retrieveWithPan(params.toBuilder().cardToken(cardToken).build(), requestOptions)
+
+    /** @see retrieveWithPan */
+    fun retrieveWithPan(
+        cardToken: String,
+        params: CardRetrieveWithPanParams = CardRetrieveWithPanParams.none(),
+    ): CompletableFuture<Card> = retrieveWithPan(cardToken, params, RequestOptions.none())
+
+    /** @see retrieveWithPan */
+    fun retrieveWithPan(
+        params: CardRetrieveWithPanParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Card>
+
+    /** @see retrieveWithPan */
+    fun retrieveWithPan(params: CardRetrieveWithPanParams): CompletableFuture<Card> =
+        retrieveWithPan(params, RequestOptions.none())
+
+    /** @see retrieveWithPan */
+    fun retrieveWithPan(
+        cardToken: String,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<Card> =
+        retrieveWithPan(cardToken, CardRetrieveWithPanParams.none(), requestOptions)
+
+    /**
      * Get card configuration such as spend limit and state. Customers must be PCI compliant to use
      * this endpoint. Please contact [support.lithic.com](https://support.lithic.com/) for
-     * questions. *Note: this is a `POST` endpoint because it is more secure to send sensitive data
-     * in a request body than in a URL.*
+     * questions. Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+     * /v1/cards/{card_token}/with_pan` to retrieve the CVV. *Note: this is a `POST` endpoint
+     * because it is more secure to send sensitive data in a request body than in a URL.*
      */
     fun searchByPan(params: CardSearchByPanParams): CompletableFuture<Card> =
         searchByPan(params, RequestOptions.none())
@@ -669,6 +724,20 @@ interface CardServiceAsync {
         /** @see convertPhysical */
         fun convertPhysical(
             params: CardConvertPhysicalParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Card>>
+
+        /**
+         * Returns a raw HTTP response for `post /v1/cards/with_pan`, but is otherwise the same as
+         * [CardServiceAsync.createWithPan].
+         */
+        fun createWithPan(
+            params: CardCreateWithPanParams
+        ): CompletableFuture<HttpResponseFor<Card>> = createWithPan(params, RequestOptions.none())
+
+        /** @see createWithPan */
+        fun createWithPan(
+            params: CardCreateWithPanParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): CompletableFuture<HttpResponseFor<Card>>
 
@@ -911,6 +980,46 @@ interface CardServiceAsync {
             requestOptions: RequestOptions,
         ): CompletableFuture<HttpResponseFor<CardSpendLimits>> =
             retrieveSpendLimits(cardToken, CardRetrieveSpendLimitsParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `get /v1/cards/{card_token}/with_pan`, but is otherwise
+         * the same as [CardServiceAsync.retrieveWithPan].
+         */
+        fun retrieveWithPan(cardToken: String): CompletableFuture<HttpResponseFor<Card>> =
+            retrieveWithPan(cardToken, CardRetrieveWithPanParams.none())
+
+        /** @see retrieveWithPan */
+        fun retrieveWithPan(
+            cardToken: String,
+            params: CardRetrieveWithPanParams = CardRetrieveWithPanParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Card>> =
+            retrieveWithPan(params.toBuilder().cardToken(cardToken).build(), requestOptions)
+
+        /** @see retrieveWithPan */
+        fun retrieveWithPan(
+            cardToken: String,
+            params: CardRetrieveWithPanParams = CardRetrieveWithPanParams.none(),
+        ): CompletableFuture<HttpResponseFor<Card>> =
+            retrieveWithPan(cardToken, params, RequestOptions.none())
+
+        /** @see retrieveWithPan */
+        fun retrieveWithPan(
+            params: CardRetrieveWithPanParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Card>>
+
+        /** @see retrieveWithPan */
+        fun retrieveWithPan(
+            params: CardRetrieveWithPanParams
+        ): CompletableFuture<HttpResponseFor<Card>> = retrieveWithPan(params, RequestOptions.none())
+
+        /** @see retrieveWithPan */
+        fun retrieveWithPan(
+            cardToken: String,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<Card>> =
+            retrieveWithPan(cardToken, CardRetrieveWithPanParams.none(), requestOptions)
 
         /**
          * Returns a raw HTTP response for `post /v1/cards/search_by_pan`, but is otherwise the same

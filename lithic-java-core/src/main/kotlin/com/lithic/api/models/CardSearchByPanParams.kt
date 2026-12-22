@@ -20,9 +20,10 @@ import java.util.Objects
 
 /**
  * Get card configuration such as spend limit and state. Customers must be PCI compliant to use this
- * endpoint. Please contact [support.lithic.com](https://support.lithic.com/) for questions. *Note:
- * this is a `POST` endpoint because it is more secure to send sensitive data in a request body than
- * in a URL.*
+ * endpoint. Please contact [support.lithic.com](https://support.lithic.com/) for questions. Scoped
+ * API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+ * /v1/cards/{card_token}/with_pan` to retrieve the CVV. *Note: this is a `POST` endpoint because it
+ * is more secure to send sensitive data in a request body than in a URL.*
  */
 class CardSearchByPanParams
 private constructor(
