@@ -24,7 +24,9 @@ import kotlin.jvm.optionals.getOrNull
 /**
  * Update the specified properties of the card. Unsupplied properties will remain unchanged.
  *
- * *Note: setting a card to a `CLOSED` state is a final action that cannot be undone.*
+ * *Note: setting a card to a `CLOSED` state is a final action that cannot be undone.* Scoped API
+ * keys do not receive `pan` or `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan`
+ * to retrieve them.
  */
 class CardUpdateParams
 private constructor(

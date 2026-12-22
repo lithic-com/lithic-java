@@ -29,7 +29,8 @@ import kotlin.jvm.optionals.getOrNull
  * cycle. Virtual cards created on card programs which do not support physical cards cannot be
  * converted. The card program cannot be changed as part of the conversion. Cards must be in an
  * `OPEN` state to be converted. Only applies to cards of type `VIRTUAL` (or existing cards with
- * deprecated types of `DIGITAL_WALLET` and `UNLOCKED`).
+ * deprecated types of `DIGITAL_WALLET` and `UNLOCKED`). Scoped API keys do not receive `pan` or
+ * `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
  */
 class CardConvertPhysicalParams
 private constructor(

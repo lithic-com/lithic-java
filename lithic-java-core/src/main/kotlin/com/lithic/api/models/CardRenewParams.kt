@@ -30,6 +30,8 @@ import kotlin.jvm.optionals.getOrNull
  * retain the same card token and PAN and receive an updated expiry and CVC2 code. `product_id`,
  * `shipping_method`, `shipping_address`, `carrier` are only relevant for renewing `PHYSICAL` cards.
  * Returns `409` if the card is still ongoing manufacturing when using Thales as a manufacturer.
+ * Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+ * /v1/cards/{card_token}/with_pan` to retrieve them.
  */
 class CardRenewParams
 private constructor(

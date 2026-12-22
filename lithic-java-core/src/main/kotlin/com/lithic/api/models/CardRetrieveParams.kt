@@ -9,7 +9,10 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Get card configuration such as spend limit and state. */
+/**
+ * Get card configuration such as spend limit and state. Scoped API keys do not receive `pan` or
+ * `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
+ */
 class CardRetrieveParams
 private constructor(
     private val cardToken: String?,

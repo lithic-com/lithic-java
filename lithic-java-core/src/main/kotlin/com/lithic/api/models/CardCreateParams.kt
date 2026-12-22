@@ -24,7 +24,8 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Create a new virtual or physical card. Parameters `shipping_address` and `product_id` only apply
- * to physical cards.
+ * to physical cards. Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `POST
+ * /v1/cards/with_pan` to create a card and retrieve them.
  */
 class CardCreateParams
 private constructor(

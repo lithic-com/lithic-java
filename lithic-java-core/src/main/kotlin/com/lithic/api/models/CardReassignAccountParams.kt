@@ -25,6 +25,9 @@ import kotlin.jvm.optionals.getOrNull
  * destination account must be in an `ACTIVE` state.
  *
  * Clients must contact their Lithic account manager for access to this endpoint.
+ *
+ * Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+ * /v1/cards/{card_token}/with_pan` to retrieve them.
  */
 class CardReassignAccountParams
 private constructor(
