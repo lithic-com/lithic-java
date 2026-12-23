@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.140.0](https://github.com/lithic-com/lithic-java/compare/v0.139.0...v0.140.0) (2026-12-23)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([5ba567e](https://github.com/lithic-com/lithic-java/commit/5ba567e770818288a7b1fa19e867408ba5044e90))
+* **api:** add create with PAN and retrieve with PAN endpoints to cards ([cd96618](https://github.com/lithic-com/lithic-java/commit/cd96618c5cb619cecc3533997823f269a6f17834))
+* **api:** add network and lithic report date filters and fields to network totals ([df00025](https://github.com/lithic-com/lithic-java/commit/df00025ce4fdb0e4e3643d20324e4df528fe99ba))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([a0ddeb7](https://github.com/lithic-com/lithic-java/commit/a0ddeb7816c9c80e54796cc95f6812f97a2287c2))
+
+
+### Documentation
+
+* **api:** clarify when accounts open after updating credit configuration on financial accounts ([b94f889](https://github.com/lithic-com/lithic-java/commit/b94f889f2ebf08a169010661a5c68061a9cba158))
+* **api:** document 100-condition limit on conditional auth rule conditions ([b402e3d](https://github.com/lithic-com/lithic-java/commit/b402e3deb084444edd5d311bdcf1b90fef916272))
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([1469074](https://github.com/lithic-com/lithic-java/commit/14690740655b60cc602f3be6cefac1765c86dab4))
+* **api:** note that scoped API keys do not receive pan or cvv from card endpoints ([820b5a5](https://github.com/lithic-com/lithic-java/commit/820b5a5cd1600c322bede15baeb3f70a98a719fa))
+
 ## [0.139.0](https://github.com/lithic-com/lithic-java/compare/v0.138.0...v0.139.0) (2026-12-16)
 
 
