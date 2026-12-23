@@ -47,6 +47,8 @@ private constructor(
     fun action(): AchPaymentUpdateAction = action.getRequired("action")
 
     /**
+     * Conditions that must all match for the action to apply, up to 100
+     *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
@@ -135,6 +137,7 @@ private constructor(
         fun action(createCase: AchPaymentUpdateAction.CreateCaseAction) =
             action(AchPaymentUpdateAction.ofCreateCase(createCase))
 
+        /** Conditions that must all match for the action to apply, up to 100 */
         fun conditions(conditions: List<Condition>) = conditions(JsonField.of(conditions))
 
         /**

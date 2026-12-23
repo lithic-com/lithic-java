@@ -48,6 +48,8 @@ private constructor(
     fun action(): CardTransactionUpdateAction = action.getRequired("action")
 
     /**
+     * Conditions that must all match for the action to apply, up to 100
+     *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
@@ -141,6 +143,7 @@ private constructor(
         fun action(createCase: CardTransactionUpdateAction.CreateCaseAction) =
             action(CardTransactionUpdateAction.ofCreateCase(createCase))
 
+        /** Conditions that must all match for the action to apply, up to 100 */
         fun conditions(conditions: List<Condition>) = conditions(JsonField.of(conditions))
 
         /**
